@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>億君國際企業有限公司 | 系統專案經理 陳峻羱 Flash Chen</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 QRCode.js 用於動態生成二維碼 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC, Inter 與 JetBrains Mono (等寬科技字體) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 全域高對比電光科技深藍背景與原生 App 視窗質感 */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #040d21;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(0, 242, 254, 0.24) 0%, transparent 58%),
+                radial-gradient(circle at 15% 45%, rgba(168, 85, 247, 0.16) 0%, transparent 50%),
+                radial-gradient(circle at 85% 90%, rgba(14, 165, 233, 0.22) 0%, transparent 52%);
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            color: #ffffff;
+        }
+
+        /* 手機直式比例主卡片容器 (最大寬度 430px) */
+        .poncard-shell {
+            width: 100%;
+            max-width: 430px;
+            background-color: #061838;
+            box-shadow: 
+                0 28px 65px -12px rgba(0, 0, 0, 0.88),
+                0 0 0 1px rgba(0, 242, 254, 0.32),
+                0 0 55px rgba(14, 165, 233, 0.24);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* 三種高飽和度鮮豔科技主視覺主題 */
+        /* 1. 霓虹電光藍青 (Electric Cyan & Cobalt - 預設) */
+        .hero-bg-noc {
+            background: linear-gradient(180deg, #061838 0%, #0c2d6b 46%, #07193d 100%);
+            --accent-rgb: 0, 242, 254;
+            --accent-hex: #00f2fe;
+            --accent-secondary: #0ea5e9;
+            --accent-tertiary: #a855f7;
+            --accent-warm: #ff7b00;
+        }
+
+        /* 2. 賽博紫青 (Cyber Violet & Neon Mint) */
+        .hero-bg-secops {
+            background: linear-gradient(180deg, #1a0b3c 0%, #2e1065 46%, #160934 100%);
+            --accent-rgb: 0, 255, 163;
+            --accent-hex: #00ffa3;
+            --accent-secondary: #d946ef;
+            --accent-tertiary: #f43f5e;
+            --accent-warm: #00f2fe;
+        }
+
+        /* 3. 極光翡翠藍 (Aurora Emerald & Electric Blue) */
+        .hero-bg-titanium {
+            background: linear-gradient(180deg, #042f2e 0%, #064e3b 46%, #05282c 100%);
+            --accent-rgb: 52, 211, 153;
+            --accent-hex: #34d399;
+            --accent-secondary: #38bdf8;
+            --accent-tertiary: #fbbf24;
+            --accent-warm: #10b981;
+        }
+
+        /* Cyber Grid 鮮明發光網格矩陣 */
+        .cyber-grid-overlay {
+            background-size: 26px 26px;
+            background-image: 
+                linear-gradient(to right, rgba(var(--accent-rgb, 0, 242, 254), 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(var(--accent-rgb, 0, 242, 254), 0.14) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at 50% 36%, black 42%, transparent 84%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 36%, black 42%, transparent 84%);
+        }
+
+        /* 中央純白圓形品牌徽章與霓虹彩色發光邊框環 */
+        .logo-avatar-ring {
+            position: relative;
+            background: #ffffff;
+            box-shadow: 
+                0 14px 36px rgba(0, 0, 0, 0.55),
+                0 0 28px rgba(var(--accent-rgb, 0, 242, 254), 0.52),
+                0 0 55px rgba(168, 85, 247, 0.28);
+        }
+
+        .logo-gradient-border {
+            background: conic-gradient(from 0deg, #00f2fe, #0ea5e9, #a855f7, #ff7b00, #10f5cc, #00f2fe);
+            animation: spinSlow 9s linear infinite;
+        }
+
+        /* 精密儀器旋轉刻度外環 */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 24s linear infinite;
+        }
+
+        /* 光纖數據脈衝流動動畫 */
+        @keyframes fiberPulse {
+            0% { stroke-dashoffset: 240; opacity: 0.45; }
+            50% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0.45; }
+        }
+        .fiber-line-anim {
+            stroke-dasharray: 55 185;
+            animation: fiberPulse 3.6s linear infinite;
+        }
+        .fiber-line-anim-delay {
+            stroke-dasharray: 45 195;
+            animation: fiberPulse 4.6s linear infinite 1.4s;
+        }
+
+        /* 伺服器機櫃狀態 LED 呼吸燈 */
+        @keyframes statusBlink {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        .led-blink-1 { animation: statusBlink 1.8s ease-in-out infinite; }
+        .led-blink-2 { animation: statusBlink 1.4s ease-in-out infinite 0.5s; }
+        .led-blink-3 { animation: statusBlink 2.2s ease-in-out infinite 1s; }
+
+        /* 仿碰卡 (Poncard) 鮮豔毛玻璃膠囊按鈕 + 發光邊框與掃光效果 */
+        .poncard-action-btn {
+            position: relative;
+            overflow: hidden;
+            background: rgba(13, 33, 74, 0.58);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 6px 22px rgba(2, 10, 28, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* 主推按鈕（一鍵儲存聯絡人 & 障礙報修）鮮豔漸層邊框與發光強調 */
+        .poncard-action-btn.primary-tech-btn {
+            background: linear-gradient(95deg, rgba(0, 242, 254, 0.24) 0%, rgba(14, 165, 233, 0.22) 55%, rgba(168, 85, 247, 0.22) 100%);
+            border: 1.5px solid rgba(0, 242, 254, 0.72);
+            box-shadow: 0 6px 26px rgba(0, 242, 254, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .poncard-action-btn.support-tech-btn {
+            background: linear-gradient(95deg, rgba(255, 123, 0, 0.18) 0%, rgba(14, 165, 233, 0.2) 55%, rgba(16, 245, 204, 0.18) 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.62);
+            box-shadow: 0 6px 24px rgba(14, 165, 233, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hover 科技掃光條 */
+        .poncard-action-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.5s ease;
+            pointer-events: none;
+        }
+
+        .poncard-action-btn:hover::after {
+            left: 140%;
+        }
+
+        .poncard-action-btn:hover {
+            background: rgba(20, 48, 102, 0.78);
+            border-color: #00f2fe;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 242, 254, 0.32);
+        }
+
+        .poncard-action-btn:active {
+            transform: scale(0.985);
+        }
+
+        /* 左側圓形鮮豔漸層發光圖示外框 */
+        .btn-icon-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(0, 242, 254, 0.75);
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.25) 0%, rgba(14, 165, 233, 0.35) 100%);
+            box-shadow: 0 0 14px rgba(0, 242, 254, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.25s ease;
+        }
+
+        .poncard-action-btn:hover .btn-icon-circle {
+            transform: scale(1.06);
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.55);
+        }
+
+        /* 文字柔和陰影 */
+        .text-glow-shadow {
+            text-shadow: 0 2px 14px rgba(0, 8, 24, 0.85);
+        }
+
+        /* QR Code 圖片置中與圓角 */
+        #qrcode-modal img {
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-start sm:py-6">
+
+    <!-- ================= 手機直式比例主卡片視窗 (Max Width 430px) ================= -->
+    <div id="poncard-container" class="poncard-shell hero-bg-noc sm:rounded-[32px] min-h-screen sm:min-h-[840px] flex flex-col justify-between pb-10">
+
+        <!-- 1. 頂部懸浮功能列 (Top Action Bar) -->
+        <header class="sticky top-0 z-30 w-full px-4 py-3 flex items-center justify-between bg-[#051430]/75 backdrop-blur-md border-b border-cyan-400/20">
+            <!-- 左側：QR Code 掃碼分享按鈕 -->
+            <button onclick="openQRModal()" title="顯示名片 QR Code" class="w-10 h-10 rounded-xl bg-cyan-400/10 hover:bg-cyan-400/25 active:scale-90 flex items-center justify-center text-cyan-300 hover:text-white border border-cyan-400/30 transition-all">
+                <i class="fa-solid fa-qrcode text-xl"></i>
+            </button>
+
+            <!-- 中間快速色彩主題切換圓點 (即時預覽三種鮮豔科技色調) -->
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/30 border border-white/15 backdrop-blur-md" title="點擊快速切換鮮豔科技色調">
+                <button onclick="setHeroTheme('noc')" id="quick-dot-noc" title="霓虹電光藍青" class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-sky-500 to-cyan-300 ring-2 ring-white scale-110 transition-all"></button>
+                <button onclick="setHeroTheme('secops')" id="quick-dot-secops" title="賽博紫青" class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-purple-600 to-emerald-400 opacity-75 hover:opacity-100 transition-all"></button>
+                <button onclick="setHeroTheme('titanium')" id="quick-dot-titanium" title="極光翡翠藍" class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-emerald-500 to-amber-300 opacity-75 hover:opacity-100 transition-all"></button>
+            </div>
+
+            <!-- 右側功能按鈕群：一鍵儲存聯絡人、收藏名片、分享名片連結、服務項目與公司資訊 -->
+            <div class="flex items-center gap-1 sm:gap-1.5">
+                <!-- 一鍵加入通訊錄 (.vcf) -->
+                <button onclick="downloadVCard()" title="一鍵儲存聯絡人 (.vcf)" class="w-10 h-10 rounded-xl hover:bg-white/15 active:scale-90 flex items-center justify-center text-cyan-100 hover:text-cyan-300 transition-all">
+                    <i class="fa-regular fa-address-card text-lg"></i>
+                </button>
+
+                <!-- 收藏名片 (星號切換高亮提示) -->
+                <button onclick="toggleBookmark()" id="btn-bookmark" title="收藏此電子名片" class="w-10 h-10 rounded-xl hover:bg-white/15 active:scale-90 flex items-center justify-center text-cyan-100 hover:text-amber-300 transition-all">
+                    <i id="icon-bookmark" class="fa-regular fa-star text-lg"></i>
+                </button>
+
+                <!-- 分享名片連結 -->
+                <button onclick="shareCard()" title="分享電子名片連結" class="w-10 h-10 rounded-xl hover:bg-white/15 active:scale-90 flex items-center justify-center text-cyan-100 hover:text-cyan-300 transition-all">
+                    <i class="fa-solid fa-arrow-up-from-bracket text-lg"></i>
+                </button>
+
+                <!-- 服務項目與公司資訊 (伺服器/資訊圖示) -->
+                <button onclick="openCompanyModal()" title="專業維護服務範疇與報修說明" class="w-10 h-10 rounded-xl hover:bg-white/15 active:scale-90 flex items-center justify-center text-cyan-100 hover:text-cyan-300 transition-all">
+                    <i class="fa-solid fa-server text-base"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. 鮮豔電光系統工程師科技主視覺 Hero 區塊 (高飽和光學折射 + PCB 電路板 + 光纖脈衝 + 機櫃呼吸燈) -->
+        <section id="hero-section" class="relative w-full pt-5 pb-6 px-5 flex flex-col items-center text-center overflow-hidden">
+            
+            <!-- 自訂上傳背景圖層 (若使用者上傳背景圖則顯示) -->
+            <div id="custom-hero-bg" class="absolute inset-0 bg-cover bg-center hidden pointer-events-none"></div>
+            <div id="custom-hero-overlay" class="absolute inset-0 bg-gradient-to-b from-[#061838]/65 via-[#0c2d6b]/75 to-[#061838] hidden pointer-events-none"></div>
+
+            <!-- 內建 SVG 高飽和鮮豔科技光影背景 -->
+            <div id="default-tech-art" class="absolute inset-0 pointer-events-none overflow-hidden">
+                <!-- 微光網格矩陣 (Cyber Grid) -->
+                <div class="cyber-grid-overlay absolute inset-0"></div>
+
+                <!-- 多層鮮豔色彩光暈折射 (電光青 + 霓虹紫 + 暖琥珀光斑) -->
+                <div id="hero-radial-glow" class="absolute top-[22%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-cyan-400/30 blur-3xl"></div>
+                <div id="hero-accent-glow-left" class="absolute top-[16%] -left-10 w-52 h-52 rounded-full bg-purple-500/25 blur-3xl"></div>
+                <div id="hero-accent-glow-right" class="absolute top-[30%] -right-8 w-52 h-52 rounded-full bg-amber-500/20 blur-3xl"></div>
+
+                <!-- 高精細 SVG 發光光學稜鏡、PCB 電路板走線、伺服器機櫃 LED 燈號與光纖光束 -->
+                <svg viewBox="0 0 430 480" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <!-- 鮮豔發光濾鏡 -->
+                        <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+
+                        <linearGradient id="pcbTraceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.72"/>
+                            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#a855f7" stop-opacity="0.15"/>
+                        </linearGradient>
+
+                        <linearGradient id="fiberBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#00f2fe" stop-opacity="0"/>
+                            <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+                            <stop offset="100%" stop-color="#10f5cc" stop-opacity="0"/>
+                        </linearGradient>
+
+                        <!-- 碰卡光學稜鏡與發光球體漸層 -->
+                        <linearGradient id="prismVibrant" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.32"/>
+                            <stop offset="55%" stop-color="#a855f7" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#ff7b00" stop-opacity="0.28"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- 背景光學幾何稜鏡折射 (致敬碰卡光學質感並融合電光色調) -->
+                    <polygon points="215,125 325,295 105,295" fill="url(#prismVibrant)" stroke="#00f2fe" stroke-opacity="0.38" stroke-width="1.2"/>
+                    <circle cx="295" cy="185" r="78" fill="url(#prismVibrant)" opacity="0.55"/>
+
+                    <!-- 左上至中央 PCB 電路板鮮明走線 -->
+                    <g stroke="url(#pcbTraceGrad)" stroke-width="1.6" fill="none">
+                        <path d="M -10 52 L 65 52 L 95 82 L 155 82"/>
+                        <path d="M -10 74 L 55 74 L 85 104 L 145 104"/>
+                        <path d="M 15 138 L 75 138 L 105 168 L 165 168"/>
+                        <!-- 右上至中央 PCB 電路板走線 -->
+                        <path d="M 440 48 L 365 48 L 335 78 L 275 78"/>
+                        <path d="M 440 70 L 375 70 L 345 100 L 285 100"/>
+                        <path d="M 415 142 L 355 142 L 325 172 L 265 172"/>
+                        <!-- 下半部延伸電路走線 -->
+                        <path d="M 32 255 L 88 255 L 118 285 L 118 380"/>
+                        <path d="M 398 255 L 342 255 L 312 285 L 312 380"/>
+                    </g>
+
+                    <!-- 發光電路焊點節點圓環 -->
+                    <g fill="#061838" stroke="#00f2fe" stroke-width="2" filter="url(#neonGlow)">
+                        <circle cx="155" cy="82" r="3.5"/>
+                        <circle cx="145" cy="104" r="3"/>
+                        <circle cx="275" cy="78" r="3.5"/>
+                        <circle cx="285" cy="100" r="3"/>
+                        <circle cx="118" cy="380" r="3.5" stroke="#a855f7"/>
+                        <circle cx="312" cy="380" r="3.5" stroke="#10f5cc"/>
+                    </g>
+
+                    <!-- 高亮度光纖光束動態脈衝 (Fiber-optic Light Trails) -->
+                    <path d="M -10 52 L 65 52 L 95 82 L 155 82" fill="none" stroke="url(#fiberBeam)" stroke-width="2.6" filter="url(#neonGlow)" class="fiber-line-anim"/>
+                    <path d="M 440 70 L 375 70 L 345 100 L 285 100" fill="none" stroke="url(#fiberBeam)" stroke-width="2.6" filter="url(#neonGlow)" class="fiber-line-anim-delay"/>
+
+                    <!-- 左右兩側發光伺服器機櫃刀鋒線條與高亮度 LED 燈號 -->
+                    <g opacity="0.88">
+                        <!-- 左側機櫃單元 -->
+                        <rect x="16" y="182" width="48" height="13" rx="3" fill="#09214d" stroke="#00f2fe" stroke-opacity="0.55" stroke-width="1"/>
+                        <circle cx="23" cy="188.5" r="2.2" fill="#10f5cc" class="led-blink-1"/>
+                        <circle cx="30" cy="188.5" r="2.2" fill="#00f2fe" class="led-blink-2"/>
+                        <line x1="37" y1="188.5" x2="57" y2="188.5" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.8"/>
+
+                        <rect x="16" y="200" width="48" height="13" rx="3" fill="#09214d" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1"/>
+                        <circle cx="23" cy="206.5" r="2.2" fill="#ff7b00" class="led-blink-3"/>
+                        <circle cx="30" cy="206.5" r="2.2" fill="#00f2fe" class="led-blink-1"/>
+                        <line x1="37" y1="206.5" x2="57" y2="206.5" stroke="#c084fc" stroke-opacity="0.65" stroke-width="1.8"/>
+
+                        <!-- 右側機櫃單元 -->
+                        <rect x="366" y="182" width="48" height="13" rx="3" fill="#09214d" stroke="#00f2fe" stroke-opacity="0.55" stroke-width="1"/>
+                        <circle cx="373" cy="188.5" r="2.2" fill="#10f5cc" class="led-blink-2"/>
+                        <circle cx="380" cy="188.5" r="2.2" fill="#00f2fe" class="led-blink-3"/>
+                        <line x1="387" y1="188.5" x2="407" y2="188.5" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.8"/>
+
+                        <rect x="366" y="200" width="48" height="13" rx="3" fill="#09214d" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1"/>
+                        <circle cx="373" cy="206.5" r="2.2" fill="#10f5cc" class="led-blink-1"/>
+                        <circle cx="380" cy="206.5" r="2.2" fill="#ff7b00" class="led-blink-2"/>
+                        <line x1="387" y1="206.5" x2="407" y2="206.5" stroke="#c084fc" stroke-opacity="0.65" stroke-width="1.8"/>
+                    </g>
+                </svg>
+
+                <!-- 底部平滑過渡漸層 -->
+                <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#061838] via-[#061838]/75 to-transparent"></div>
+            </div>
+
+            <!-- 中央純白圓形企業徽章 (帶有動態彩虹科技漸層發光外環) -->
+            <div class="relative z-10 mt-1 mb-5 flex items-center justify-center">
+                <!-- 精密儀器旋轉刻度外環 -->
+                <svg viewBox="0 0 216 216" class="w-48 h-48 sm:w-52 sm:h-52 absolute animate-spin-slow pointer-events-none opacity-85">
+                    <circle cx="108" cy="108" r="102" fill="none" stroke="#00f2fe" stroke-width="1.3" stroke-dasharray="5 7"/>
+                    <circle cx="108" cy="108" r="95" fill="none" stroke="#c084fc" stroke-width="1" stroke-dasharray="32 14 5 14"/>
+                    <!-- 四方位精密準星刻度 -->
+                    <line x1="108" y1="2" x2="108" y2="11" stroke="#00f2fe" stroke-width="2.2"/>
+                    <line x1="108" y1="205" x2="108" y2="214" stroke="#00f2fe" stroke-width="2.2"/>
+                    <line x1="2" y1="108" x2="11" y2="108" stroke="#a855f7" stroke-width="2.2"/>
+                    <line x1="205" y1="108" x2="214" y2="108" stroke="#a855f7" stroke-width="2.2"/>
+                </svg>
+
+                <!-- 彩虹漸層旋轉外框環 -->
+                <div class="p-[3.5px] rounded-full logo-gradient-border shadow-xl">
+                    <!-- 純白圓形徽章主體 -->
+                    <div class="logo-avatar-ring w-40 h-40 sm:w-44 sm:h-44 rounded-full flex items-center justify-center overflow-hidden p-3.5">
+                        <!-- 預設系統工程向量幾何 Logo (網路拓撲節點 + 資安六角晶片徽章) -->
+                        <div id="default-logo-svg" class="flex flex-col items-center justify-center w-full h-full">
+                            <svg viewBox="0 0 120 112" class="w-24 h-24 sm:w-28 sm:h-28">
+                                <defs>
+                                    <linearGradient id="logoNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#0284c7"/>
+                                        <stop offset="50%" stop-color="#06b6d4"/>
+                                        <stop offset="100%" stop-color="#7c3aed"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- 外層六角資安防護盾牌框 -->
+                                <polygon points="60,6 102,30 102,74 60,98 18,74 18,30" fill="none" stroke="url(#logoNodeGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+                                <!-- 內部網路拓撲連線 -->
+                                <g stroke="#0ea5e9" stroke-width="3.2" stroke-linecap="round">
+                                    <line x1="60" y1="24" x2="60" y2="52"/>
+                                    <line x1="60" y1="52" x2="36" y2="66"/>
+                                    <line x1="60" y1="52" x2="84" y2="66"/>
+                                    <line x1="36" y1="38" x2="60" y2="52"/>
+                                    <line x1="84" y1="38" x2="60" y2="52"/>
+                                </g>
+                                <!-- 拓撲節點圓點 -->
+                                <circle cx="60" cy="24" r="5" fill="#0284c7"/>
+                                <circle cx="36" cy="38" r="4.5" fill="#06b6d4"/>
+                                <circle cx="84" cy="38" r="4.5" fill="#7c3aed"/>
+                                <circle cx="36" cy="66" r="4.5" fill="#06b6d4"/>
+                                <circle cx="84" cy="66" r="4.5" fill="#7c3aed"/>
+                                <!-- 中央核心處理器方塊 -->
+                                <rect x="51" y="43" width="18" height="18" rx="4" fill="#061838" stroke="#00f2fe" stroke-width="2.5"/>
+                                <circle cx="60" cy="52" r="3.5" fill="#00f2fe"/>
+                            </svg>
+                            <span class="text-[#061838] font-extrabold text-sm sm:text-base tracking-[0.18em] -mt-1">億君國際</span>
+                            <span class="text-[#0284c7] font-mono font-bold text-[8px] sm:text-[9px] tracking-[0.22em] mt-0.5">YIJUN SYS-ENG</span>
+                        </div>
+                        <!-- 自訂上傳 Logo 圖片預覽 -->
+                        <img id="custom-logo-img" src="" alt="企業標誌" class="w-full h-full object-contain hidden rounded-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 主視覺文字區：公司名稱、職稱姓名、系統維護短句標語與鮮豔核心技術標籤 -->
+            <div class="relative z-10 w-full max-w-[360px] flex flex-col items-center">
+                <!-- 主標題：公司名稱 -->
+                <h1 id="display-company" class="text-2xl sm:text-[25px] font-bold text-white tracking-wide text-glow-shadow">
+                    億君國際企業有限公司
+                </h1>
+
+                <!-- 職稱與姓名電光膠囊徽章 -->
+                <div class="mt-2 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-r from-cyan-500/25 via-sky-500/25 to-purple-500/25 backdrop-blur-md border border-cyan-300/50 shadow-lg shadow-cyan-950/40">
+                    <span class="w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_8px_#00f2fe] animate-pulse"></span>
+                    <p id="display-role-name" class="text-xs sm:text-sm font-semibold text-white tracking-wide">
+                        系統專案經理｜陳峻羱 Flash Chen
+                    </p>
+                </div>
+
+                <!-- 專業系統工程定位標語 -->
+                <div class="mt-4 w-full text-left px-3.5 py-3 rounded-2xl bg-white/[0.07] border border-cyan-300/25 backdrop-blur-md space-y-1.5 text-white text-xs sm:text-[14px] leading-relaxed font-normal shadow-inner">
+                    <p id="display-slogan" class="whitespace-pre-line">從企業網路架構規劃、資安防火牆部署
+到伺服器維護與弱電監控整合
+為您打造穩定零中斷的 IT 基礎建設</p>
+                </div>
+
+                <!-- 鮮豔發光核心技術標籤徽章列 (Tech Stack Pills) -->
+                <div id="display-tech-tags" class="mt-3.5 flex flex-wrap items-center justify-center gap-1.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-cyan-400/20 border border-cyan-300/55 text-[11px] font-semibold text-cyan-100 tracking-wide shadow-[0_0_12px_rgba(0,242,254,0.2)]">企業網路 / Wi-Fi 7</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-sky-400/20 border border-sky-300/55 text-[11px] font-semibold text-sky-100 tracking-wide shadow-[0_0_12px_rgba(56,189,248,0.2)]">資安防火牆</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-purple-400/20 border border-purple-300/55 text-[11px] font-semibold text-purple-100 tracking-wide shadow-[0_0_12px_rgba(168,85,247,0.2)]">NAS / 伺服器維護</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-400/20 border border-emerald-300/55 text-[11px] font-semibold text-emerald-100 tracking-wide shadow-[0_0_12px_rgba(16,245,204,0.2)]">智慧監控系統</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 鮮豔膠囊狀毛玻璃行動按鈕列表 (Action Links Stack) -->
+        <main class="relative z-20 w-full px-5 mt-1 space-y-3">
+
+            <!-- 按鈕 1：一鍵儲存聯絡人 (.vcf) — 主推漸層發光高光邊框強調 -->
+            <button onclick="downloadVCard()" class="poncard-action-btn primary-tech-btn w-full rounded-2xl px-4 py-3 flex items-center group">
+                <div class="btn-icon-circle text-cyan-200 border-cyan-300 bg-gradient-to-br from-cyan-400/40 to-blue-600/40">
+                    <i class="fa-solid fa-address-book text-base"></i>
+                </div>
+                <span class="flex-1 text-center font-bold text-sm sm:text-[15px] text-white tracking-wide pr-9">
+                    一鍵儲存聯絡人 (.vcf)
+                </span>
+            </button>
+
+            <!-- 按鈕 2：行動電話 / 緊急技術支援 -->
+            <div id="btn-wrap-phone" class="poncard-action-btn w-full rounded-2xl px-4 py-3 flex items-center justify-between group">
+                <a id="link-phone" href="tel:0937853750" class="flex items-center flex-1 min-w-0">
+                    <div class="btn-icon-circle text-sky-200 border-sky-300/80 bg-gradient-to-br from-sky-400/35 to-indigo-600/35">
+                        <i class="fa-solid fa-phone-volume text-sm"></i>
+                    </div>
+                    <span id="display-phone-btn" class="flex-1 text-center font-semibold text-sm sm:text-[15px] text-white tracking-wide truncate px-2">
+                        技術支援專線｜0937-853-750
+                    </span>
+                </a>
+                <button onclick="copyText('phone')" title="複製電話號碼" class="w-9 h-9 rounded-full bg-white/10 hover:bg-cyan-400/25 flex items-center justify-center text-cyan-200 hover:text-white transition-colors shrink-0">
+                    <i class="fa-regular fa-copy text-sm"></i>
+                </button>
+            </div>
+
+            <!-- 按鈕 3：快速障礙報修 / 遠端連線協助 — 次主推漸層發光強調 -->
+            <button type="button" onclick="openSupportModal()" class="poncard-action-btn support-tech-btn w-full rounded-2xl px-4 py-3 flex items-center group cursor-pointer">
+                <div class="btn-icon-circle text-amber-200 border-amber-300/80 bg-gradient-to-br from-amber-500/35 to-orange-600/35">
+                    <i class="fa-solid fa-headset text-base"></i>
+                </div>
+                <span class="flex-1 text-center font-semibold text-sm sm:text-[15px] text-white tracking-wide pr-9">
+                    快速障礙報修 / 遠端連線協助
+                </span>
+            </button>
+
+            <!-- 按鈕 4：LINE 線上技術諮詢 (顯示副標題 ID + 一鍵複製與開啟專屬 LINE 諮詢彈窗) -->
+            <button type="button" id="btn-wrap-line" onclick="handleLineClick()" class="poncard-action-btn w-full rounded-2xl px-4 py-2.5 flex items-center justify-between group cursor-pointer">
+                <div class="btn-icon-circle text-emerald-200 border-emerald-300/80 bg-gradient-to-br from-emerald-400/35 to-teal-600/35">
+                    <i class="fa-brands fa-line text-lg"></i>
+                </div>
+                <div class="flex-1 text-center px-2 min-w-0">
+                    <p id="display-line-label" class="font-semibold text-sm sm:text-[15px] text-white tracking-wide leading-tight">
+                        LINE 線上技術諮詢
+                    </p>
+                    <p id="display-line-sub" class="text-[11px] font-mono text-emerald-300 mt-0.5 truncate">
+                        ID / 電話：0937853750
+                    </p>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-emerald-400/15 group-hover:bg-emerald-400/30 border border-emerald-400/30 flex items-center justify-center text-emerald-200 shrink-0 transition-colors">
+                    <i class="fa-solid fa-qrcode text-xs"></i>
+                </span>
+            </button>
+
+            <!-- 按鈕 5：企業服務與專案信箱 -->
+            <div id="btn-wrap-email" class="poncard-action-btn w-full rounded-2xl px-4 py-3 flex items-center justify-between group">
+                <a id="link-email" href="mailto:flash.chen0612@gmail.com" onclick="handleEmailClick(event)" class="flex items-center flex-1 min-w-0">
+                    <div class="btn-icon-circle text-purple-200 border-purple-300/80 bg-gradient-to-br from-purple-400/35 to-fuchsia-600/35">
+                        <i class="fa-regular fa-envelope text-base"></i>
+                    </div>
+                    <span id="display-email-label" class="flex-1 text-center font-medium text-sm sm:text-[15px] text-white tracking-wide truncate px-2">
+                        專案信箱｜flash.chen0612@gmail.com
+                    </span>
+                </a>
+                <button type="button" onclick="copyText('email')" title="複製電子信箱" class="w-9 h-9 rounded-full bg-white/10 hover:bg-cyan-400/25 flex items-center justify-center text-cyan-200 hover:text-white transition-colors shrink-0 cursor-pointer">
+                    <i class="fa-regular fa-copy text-sm"></i>
+                </button>
+            </div>
+
+            <!-- 企業登記資訊卡片：統一編號與公司住址 -->
+            <div id="company-info-card" class="mt-1 bg-[#0a1d42]/65 backdrop-blur-md border border-cyan-400/25 rounded-2xl p-3.5 space-y-2.5 shadow-inner">
+                <!-- 統一編號列 (若有填寫則顯示，支援一鍵複製開立發票) -->
+                <div id="card-row-taxid" class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10 hidden">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-400/35 text-cyan-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-file-invoice text-xs"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[10px] text-cyan-300/80 block leading-none">統一編號 (發票抬頭)</span>
+                            <span id="display-card-taxid" class="font-mono font-bold text-sm text-white tracking-wider mt-1 block"></span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="copyText('taxId')" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-cyan-200 hover:text-white text-[11px] font-medium transition-colors flex items-center gap-1 shrink-0 cursor-pointer">
+                        <i class="fa-regular fa-copy text-[10px]"></i>
+                        <span>複製統編</span>
+                    </button>
+                </div>
+
+                <!-- 公司住址列 (支援一鍵開啟 Google 地圖導航) -->
+                <div id="card-row-address" class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-400/35 text-sky-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-location-dot text-xs"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[10px] text-sky-300/80 block leading-none">公司住址 / 服務據點</span>
+                            <span id="display-card-address" class="text-xs sm:text-[13px] font-medium text-white mt-1 block leading-snug">新北市中和區</span>
+                        </div>
+                    </div>
+                    <a id="display-card-map-link" href="https://maps.google.com/?q=新北市中和區" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 hover:text-white text-[11px] font-medium transition-colors flex items-center gap-1 shrink-0">
+                        <i class="fa-solid fa-map-location-dot text-[10px]"></i>
+                        <span>地圖</span>
+                    </a>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- 底部品牌版權與系統識別標記 -->
+        <footer class="mt-8 text-center text-[11px] font-mono text-cyan-300/60 tracking-wider">
+            <p>© <span id="year"></span> YIJUN INTERNATIONAL · IT INFRASTRUCTURE</p>
+        </footer>
+    </div>
+
+    <!-- ================= 右下角懸浮「編輯名片」按鈕 ================= -->
+    <button onclick="openEditDrawer()" class="fixed bottom-5 right-5 z-40 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-4 py-3 rounded-full shadow-2xl shadow-cyan-950/90 border border-cyan-200/50 flex items-center gap-2 text-xs sm:text-sm transition-all active:scale-95">
+        <i class="fa-solid fa-sliders"></i>
+        <span>編輯名片</span>
+    </button>
+
+    <!-- ================= 彈窗 1：QR Code 掃碼分享彈窗 ================= -->
+    <div id="qr-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4" onclick="closeQRModal()">
+        <div class="bg-[#0b1322] border border-sky-400/25 rounded-3xl max-w-[360px] w-full p-6 text-center shadow-2xl transform transition-all" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-sm font-bold text-sky-400 flex items-center gap-2">
+                    <i class="fa-solid fa-qrcode"></i> 面對面掃碼交換名片
+                </span>
+                <button onclick="closeQRModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="bg-white p-4 rounded-2xl inline-block shadow-inner">
+                <div id="qrcode-modal" class="w-52 h-52 flex items-center justify-center"></div>
+            </div>
+
+            <h3 id="modal-qr-name" class="mt-4 text-lg font-bold text-white">陳峻羱 Flash Chen</h3>
+            <p id="modal-qr-company" class="text-xs text-slate-400 mt-0.5">億君國際企業有限公司 · 系統專案經理</p>
+
+            <div class="mt-4 pt-4 border-t border-white/10 flex gap-2">
+                <button onclick="downloadVCard()" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium py-2.5 px-3 rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> 下載 .vcf
+                </button>
+                <button onclick="copyShareLink()" class="flex-1 bg-white/10 hover:bg-white/20 text-white text-xs font-medium py-2.5 px-3 rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-link"></i> 複製名片網址
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 彈窗 2：專業維護服務範疇與公司資訊彈窗 ================= -->
+    <div id="company-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4" onclick="closeCompanyModal()">
+        <div class="bg-[#0b1322] border border-sky-400/25 rounded-3xl max-w-[390px] w-full p-6 text-left shadow-2xl max-h-[88vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center pb-3 mb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-white">維護服務範疇與企業資訊</h3>
+                </div>
+                <button onclick="closeCompanyModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-sm">
+                <div class="bg-white/[0.04] rounded-2xl p-3.5 border border-white/10">
+                    <p class="text-[11px] text-slate-400">企業全銜</p>
+                    <p id="modal-comp-name" class="font-semibold text-white mt-0.5">億君國際企業有限公司</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-white/[0.04] rounded-2xl p-3 border border-white/10">
+                        <p class="text-[11px] text-slate-400">統一編號</p>
+                        <div class="flex items-center justify-between mt-0.5">
+                            <p id="modal-comp-taxid" class="font-mono font-semibold text-white text-xs">尚未設定</p>
+                            <button onclick="copyText('taxId')" class="text-[11px] text-sky-400 hover:text-sky-300">複製</button>
+                        </div>
+                    </div>
+                    <div class="bg-white/[0.04] rounded-2xl p-3 border border-white/10">
+                        <p class="text-[11px] text-slate-400">服務據點</p>
+                        <div class="flex items-center justify-between mt-0.5 gap-1">
+                            <p id="modal-comp-address" class="font-medium text-white text-xs truncate">新北市中和區</p>
+                            <a id="modal-map-link" href="https://maps.google.com/?q=新北市中和區" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300 shrink-0">地圖</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/[0.04] rounded-2xl p-3.5 border border-white/10 space-y-2">
+                    <p class="text-[11px] font-semibold text-sky-400 uppercase tracking-wider">系統工程與年度維護 (MA) 項目</p>
+                    <ul class="space-y-1.5 text-xs text-slate-200">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-sky-400 mt-0.5"></i>
+                            <span><strong>企業網路與無線覆蓋：</strong>機櫃整理、VLAN 切分、Wi-Fi 7 企業級漫遊建置與效能調校。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-sky-400 mt-0.5"></i>
+                            <span><strong>資安防火牆與 VPN：</strong>Next-Gen 防火牆策略部署、跨點位 IPSec / SSL VPN 加密連線。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-sky-400 mt-0.5"></i>
+                            <span><strong>伺服器與 NAS 備份維運：</strong>虛擬化主機管理、異地備援容災規劃與定期健康巡檢。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-sky-400 mt-0.5"></i>
+                            <span><strong>弱電與智慧監控整合：</strong>高畫質 IP Cam 監控、門禁考勤與機房環控告警。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-sky-950/40 rounded-2xl p-3.5 border border-sky-400/25 text-xs text-sky-100 leading-relaxed">
+                    <p class="font-semibold text-sky-300 mb-1"><i class="fa-solid fa-shield-halved mr-1"></i> 報修聯繫說明</p>
+                    合約客戶與專案合作夥伴若遇緊急網路中斷或設備異常，請優先撥打技術專線或點擊「快速障礙報修」傳送設備狀態，我們將第一時間安排遠端診斷或工程師到場處理。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 彈窗 3：快速障礙報修 / 遠端連線協助彈窗 ================= -->
+    <div id="support-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4" onclick="closeSupportModal()">
+        <div class="bg-[#0b1322] border border-sky-400/30 rounded-3xl max-w-[400px] w-full p-6 text-left shadow-2xl max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center pb-3 mb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-white">快速障礙報修與遠端協助</h3>
+                        <p class="text-[11px] text-slate-400">IT Technical Support & Remote Desk</p>
+                    </div>
+                </div>
+                <button onclick="closeSupportModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 步驟 1：遠端連線工具引導 (TeamViewer 專屬) -->
+            <div class="mb-4">
+                <p class="text-xs font-semibold text-sky-400 mb-2">步驟 1｜下載遠端協助工具（供工程師即時連線）</p>
+                <a href="https://www.teamviewer.com/tw/download/" target="_blank" rel="noopener noreferrer" class="w-full bg-white/[0.05] hover:bg-sky-500/15 border border-white/10 hover:border-sky-400/40 rounded-2xl p-3 flex items-center justify-between transition-all group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-arrows-left-right-to-line text-base"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-white">TeamViewer 企業遠端支援版</p>
+                            <p class="text-[11px] text-slate-400">點擊前往官方頁面下載並開啟遠端連線</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-sky-300 pr-1"></i>
+                </a>
+            </div>
+
+            <!-- 步驟 2：快速障礙報修模板生成器 -->
+            <div class="space-y-2.5 bg-white/[0.03] p-3.5 rounded-2xl border border-white/10">
+                <p class="text-xs font-semibold text-sky-400">步驟 2｜一鍵產生標準報修單（貼至 LINE 傳送）</p>
+                
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">報修單位 / 聯絡人</label>
+                        <input type="text" id="ticket-client" placeholder="例如：XX科技 王先生" class="w-full bg-black/50 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">異常設備類型</label>
+                        <select id="ticket-category" class="w-full bg-black/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400">
+                            <option value="企業網路 / Wi-Fi 斷線">企業網路 / Wi-Fi 斷線</option>
+                            <option value="防火牆 / VPN 連線異常">防火牆 / VPN 連線異常</option>
+                            <option value="伺服器 / NAS 存取異常">伺服器 / NAS 存取異常</option>
+                            <option value="弱電監控 / 門禁設備">弱電監控 / 門禁設備</option>
+                            <option value="其他 IT 系統需求">其他 IT 系統需求</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-slate-400 mb-1">TeamViewer 遠端連線 ID（選填）</label>
+                    <input type="text" id="ticket-remote-id" placeholder="例如：1 234 567 890" class="w-full bg-black/50 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-sky-400">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-slate-400 mb-1">異常現象簡述</label>
+                    <textarea id="ticket-desc" rows="2" placeholder="請簡述燈號狀態或錯誤訊息..." class="w-full bg-black/50 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400"></textarea>
+                </div>
+
+                <div class="pt-1 flex gap-2">
+                    <button onclick="copySupportTicket()" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs py-2.5 px-3 rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> 複製報修單內容
+                    </button>
+                    <a id="support-call-btn" href="tel:0937853750" class="bg-white/10 hover:bg-white/20 text-white font-medium text-xs py-2.5 px-3 rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-phone"></i> 緊急撥號
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 彈窗 3.5：LINE 線上技術諮詢 / 加入好友專屬互動彈窗 ================= -->
+    <div id="line-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4" onclick="closeLineModal()">
+        <div class="bg-[#0b1322] border border-emerald-400/35 rounded-3xl max-w-[380px] w-full p-6 text-center shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center pb-3 mb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-brands fa-line text-lg"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="font-bold text-base text-white">LINE 線上技術諮詢</h3>
+                        <p class="text-[11px] text-emerald-300/80">Instant IT Consultation & Support</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeLineModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 動態生成加 LINE 好友 QR Code -->
+            <div class="bg-white p-3.5 rounded-2xl inline-block shadow-lg border-2 border-emerald-400/50">
+                <div id="line-qrcode-box" class="w-44 h-44 flex items-center justify-center"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2">手機掃描上方 QR Code 或複製下方號碼加入好友</p>
+
+            <!-- 大字體顯示 LINE ID 與一鍵複製按鈕 -->
+            <div class="mt-3.5 bg-emerald-950/45 border border-emerald-400/35 rounded-2xl p-3 flex items-center justify-between gap-2">
+                <div class="text-left min-w-0 pl-1">
+                    <span id="modal-line-id-badge" class="text-[10px] uppercase tracking-wider text-emerald-300/80 block">LINE ID / 電話搜尋</span>
+                    <span id="modal-line-id-text" class="font-mono font-bold text-lg text-white tracking-wide truncate block">0937853750</span>
+                </div>
+                <button type="button" id="btn-modal-copy-line" onclick="copyLineIdWithFeedback()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5 shrink-0 shadow-lg shadow-emerald-950/50 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="btn-modal-copy-line-text">複製 LINE ID</span>
+                </button>
+            </div>
+
+            <!-- 針對手機號碼作為 LINE ID 的貼心搜尋加好友步驟指引 -->
+            <div id="line-phone-search-tip" class="mt-2.5 bg-cyan-950/45 border border-cyan-400/30 rounded-xl px-3 py-2 text-left text-[11px] text-cyan-100/90 leading-relaxed">
+                <i class="fa-solid fa-circle-info text-cyan-300 mr-1"></i>
+                <span>加好友指引：在 LINE 選擇「<strong>加入好友 &gt; 搜尋 &gt; 電話號碼</strong>」並輸入 <strong class="font-mono text-white">0937853750</strong> 即可加入。</span>
+            </div>
+
+            <!-- 嘗試直接開啟 LINE App 按鈕 (使用 window.open 避免 iframe 沙盒阻擋) -->
+            <button type="button" onclick="openExternalLineApp()" class="mt-3 w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-sm py-3 px-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/60 cursor-pointer">
+                <i class="fa-brands fa-line text-lg"></i>
+                <span>嘗試直接開啟 LINE App</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </button>
+
+            <!-- 快速傳送詢問範本一鍵複製 -->
+            <div class="mt-4 pt-3.5 border-t border-white/10 text-left">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-semibold text-sky-400"><i class="fa-regular fa-comment-dots mr-1"></i>快速諮詢開場白範本</span>
+                    <button type="button" onclick="copyLineGreeting()" class="text-[11px] text-emerald-300 hover:text-emerald-200 underline cursor-pointer">
+                        複製此範本
+                    </button>
+                </div>
+                <div id="line-greeting-template" class="bg-black/45 border border-white/10 rounded-xl p-2.5 text-xs text-slate-200 leading-relaxed select-all">
+                    您好！我透過電子名片聯繫，想諮詢企業網路架構／系統維護相關服務。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 彈窗 4：即時自訂編輯抽屜 (Edit Drawer) ================= -->
+    <div id="edit-drawer" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden justify-end" onclick="closeEditDrawer()">
+        <div class="bg-[#09101d] border-l border-sky-400/20 w-full max-w-md h-full flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+            <!-- 抽屜標題列 -->
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-[#050a14]">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-sky-400"></i>
+                    <h2 class="font-bold text-base text-white">自訂系統工程電子名片</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="resetDefaultData()" class="text-xs text-rose-400 hover:text-rose-300 bg-rose-500/10 px-2.5 py-1.5 rounded-lg transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>重設預設
+                    </button>
+                    <button onclick="closeEditDrawer()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 抽屜表單滾動區 -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-5 text-sm">
+                
+                <!-- 區塊 A：機房科技色調與圖片上傳 -->
+                <div class="space-y-3 bg-white/[0.03] p-4 rounded-2xl border border-white/10">
+                    <p class="text-xs font-semibold text-sky-400 uppercase tracking-wider">1. 系統科技色調與企業徽章</p>
+                    
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1.5">鮮豔科技光影色調</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="setHeroTheme('noc')" id="theme-opt-noc" class="py-2 px-1.5 rounded-xl text-[11px] font-semibold border border-cyan-400 bg-cyan-500/25 text-white">
+                                霓虹電光藍青
+                            </button>
+                            <button type="button" onclick="setHeroTheme('secops')" id="theme-opt-secops" class="py-2 px-1.5 rounded-xl text-[11px] font-semibold border border-white/15 bg-white/5 text-slate-300">
+                                賽博紫青
+                            </button>
+                            <button type="button" onclick="setHeroTheme('titanium')" id="theme-opt-titanium" class="py-2 px-1.5 rounded-xl text-[11px] font-semibold border border-white/15 bg-white/5 text-slate-300">
+                                極光翡翠藍
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">自訂圓形 Logo</label>
+                            <label class="cursor-pointer flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl py-2 px-3 text-xs text-white transition-colors">
+                                <i class="fa-solid fa-image text-sky-400"></i>
+                                <span>上傳 Logo</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'logo')">
+                            </label>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">自訂主視覺背景</label>
+                            <label class="cursor-pointer flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl py-2 px-3 text-xs text-white transition-colors">
+                                <i class="fa-solid fa-panorama text-sky-400"></i>
+                                <span>上傳背景圖</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'bg')">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 區塊 B：企業與個人基本資料 -->
+                <div class="space-y-3 bg-white/[0.03] p-4 rounded-2xl border border-white/10">
+                    <p class="text-xs font-semibold text-sky-400 uppercase tracking-wider">2. 企業與工程師基本資料</p>
+                    
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">公司名稱</label>
+                        <input type="text" id="input-company" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-400" oninput="updateFromForm()">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">中文姓名</label>
+                            <input type="text" id="input-name-zh" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-400" oninput="updateFromForm()">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">英文姓名</label>
+                            <input type="text" id="input-name-en" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-400" oninput="updateFromForm()">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">職稱</label>
+                            <input type="text" id="input-title" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-400" oninput="updateFromForm()">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">統一編號 (選填)</label>
+                            <input type="text" id="input-taxid" placeholder="例如：12345678" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-400" oninput="updateFromForm()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 區塊 C：定位標語與核心技術標籤 -->
+                <div class="space-y-3 bg-white/[0.03] p-4 rounded-2xl border border-white/10">
+                    <p class="text-xs font-semibold text-sky-400 uppercase tracking-wider">3. 系統定位標語與技術標籤</p>
+                    
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">專業定位標語 (支援換行)</label>
+                        <textarea id="input-slogan" rows="3" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white text-xs leading-relaxed focus:outline-none focus:border-sky-400" oninput="updateFromForm()"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">核心技術標籤 (請以逗號「,」分隔)</label>
+                        <input type="text" id="input-tech-tags" placeholder="企業網路 / Wi-Fi 7, 資安防火牆, NAS / 伺服器維護" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-sky-400" oninput="updateFromForm()">
+                    </div>
+                </div>
+
+                <!-- 區塊 D：聯絡方式與連結 (留空自動隱藏對應按鈕) -->
+                <div class="space-y-3 bg-white/[0.03] p-4 rounded-2xl border border-white/10">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-semibold text-sky-400 uppercase tracking-wider">4. 聯絡方式與行動按鈕</p>
+                        <span class="text-[10px] text-slate-400">留空將自動隱藏按鈕</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">行動電話 / 支援專線</label>
+                            <input type="tel" id="input-phone" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-400" oninput="updateFromForm()">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">服務據點 / 地址</label>
+                            <input type="text" id="input-address" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-400" oninput="updateFromForm()">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">LINE ID 或電話號碼</label>
+                            <input type="text" id="input-line" placeholder="0937853750" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-400" oninput="updateFromForm()">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">企業服務信箱 Email</label>
+                            <input type="email" id="input-email" placeholder="flash.chen0612@gmail.com" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-400" oninput="updateFromForm()">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 抽屜底部完成按鈕 -->
+            <div class="p-4 border-t border-white/10 bg-[#050a14]">
+                <button onclick="closeEditDrawer()" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-semibold py-3 rounded-xl transition-colors">
+                    完成並預覽名片
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 頂部醒目 Toast 訊息提示框 (取代 alert，確保任何視窗位置都清晰可見) ================= -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-[#061838]/95 text-white border border-cyan-400/70 px-4 py-2.5 rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.75),0_0_20px_rgba(0,242,254,0.35)] flex items-center gap-2 text-xs sm:text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 z-[60] -translate-y-4 max-w-[92vw]">
+        <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
+        <span id="toast-message" class="truncate">操作成功</span>
+    </div>
+
+    <script>
+        // ================= 系統工程師專業預設資料 =================
+        const STORAGE_KEY = 'poncard_yijun_syseng_v6';
+
+        const DEFAULT_CARD_DATA = {
+            company: '億君國際企業有限公司',
+            nameZh: '陳峻羱',
+            nameEn: 'Flash Chen',
+            title: '系統專案經理',
+            taxId: '',
+            phone: '0937853750',
+            address: '新北市中和區',
+            line: '0937853750',
+            email: 'flash.chen0612@gmail.com',
+            slogan: '從企業網路架構規劃、資安防火牆部署、\n到伺服器／NAS 與監控維運，\n為您打造穩定高效的系統解決方案',
+            techTags: '企業網路 / Wi-Fi 7, 資安防火牆, NAS / 伺服器維護, 智慧監控系統',
+            heroTheme: 'noc',
+            customLogo: '',
+            customBg: '',
+            bookmarked: false
+        };
+
+        let cardData = JSON.parse(JSON.stringify(DEFAULT_CARD_DATA));
+
+        // 通用剪貼簿複製函式 (相容 iframe 沙盒環境，使用 document.execCommand('copy'))
+        function copyToClipboard(text, successMsg) {
+            if (!text) return;
+            try {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.top = '0';
+                textArea.style.left = '0';
+                textArea.style.width = '2em';
+                textArea.style.height = '2em';
+                textArea.style.padding = '0';
+                textArea.style.border = 'none';
+                textArea.style.outline = 'none';
+                textArea.style.boxShadow = 'none';
+                textArea.style.background = 'transparent';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+
+                if (successful) {
+                    if (successMsg) showToast(successMsg);
+                } else {
+                    showToast('複製失敗，請手動選取複製');
+                }
+            } catch (err) {
+                console.error('複製失敗:', err);
+                showToast('複製失敗，請手動選取複製');
+            }
+        }
+
+        // 複製指定欄位文字到剪貼簿 (相容 iframe 沙盒環境)
+        function copyText(field) {
+            let val = '';
+            let label = '';
+            if (field === 'phone') { val = cardData.phone; label = '電話號碼'; }
+            else if (field === 'email') { val = cardData.email; label = '專案信箱'; }
+            else if (field === 'line') { val = cardData.line; label = 'LINE ID（電話）'; }
+            else if (field === 'taxId') { val = cardData.taxId; label = '統一編號'; }
+
+            if (!val) {
+                showToast(`尚未設定${label}`);
+                return;
+            }
+            copyToClipboard(val, `已複製${label}：${val}`);
+        }
+// ... existing code ... -->
+        // Email 點擊在沙盒預覽環境下的輔助回饋
+        function handleEmailClick(event) {
+            if (!cardData.email) {
+                event.preventDefault();
+                return;
+            }
+            // 若在受限 iframe 中無法喚起外部郵件軟體，同時複製信箱並提示
+            copyToClipboard(cardData.email, `已複製專案信箱：${cardData.email}（同步開啟郵件程式）`);
+        }
+
+        // 顯示頂部 Toast 訊息
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 3200);
+        }
+
+        // 切換科技光影主題
+        function setHeroTheme(theme) {
+            cardData.heroTheme = theme || 'noc';
+            const shell = document.getElementById('poncard-container');
+            if (shell) {
+                shell.classList.remove('hero-bg-noc', 'hero-bg-secops', 'hero-bg-titanium');
+                shell.classList.add(`hero-bg-${cardData.heroTheme}`);
+            }
+
+            ['noc', 'secops', 'titanium'].forEach(t => {
+                const dot = document.getElementById(`quick-dot-${t}`);
+                if (dot) {
+                    if (t === cardData.heroTheme) {
+                        dot.classList.add('ring-2', 'ring-white', 'scale-110');
+                        dot.classList.remove('opacity-75');
+                    } else {
+                        dot.classList.remove('ring-2', 'ring-white', 'scale-110');
+                        dot.classList.add('opacity-75');
+                    }
+                }
+                const opt = document.getElementById(`theme-opt-${t}`);
+                if (opt) {
+                    if (t === cardData.heroTheme) {
+                        opt.className = 'py-2 px-1.5 rounded-xl text-[11px] font-semibold border border-cyan-400 bg-cyan-500/25 text-white';
+                    } else {
+                        opt.className = 'py-2 px-1.5 rounded-xl text-[11px] font-semibold border border-white/15 bg-white/5 text-slate-300';
+                    }
+                }
+            });
+            saveData();
+        }
+
+        // 收藏名片切換
+        function toggleBookmark() {
+            cardData.bookmarked = !cardData.bookmarked;
+            updateBookmarkUI();
+            saveData();
+            showToast(cardData.bookmarked ? '已將此電子名片加入收藏' : '已取消收藏此名片');
+        }
+
+        function updateBookmarkUI() {
+            const icon = document.getElementById('icon-bookmark');
+            const btn = document.getElementById('btn-bookmark');
+            if (!icon || !btn) return;
+            if (cardData.bookmarked) {
+                icon.className = 'fa-solid fa-star text-lg text-amber-400';
+                btn.classList.add('bg-amber-500/15');
+            } else {
+                icon.className = 'fa-regular fa-star text-lg';
+                btn.classList.remove('bg-amber-500/15');
+            }
+        }
+
+        // 分享名片連結
+        function shareCard() {
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: `${cardData.company} - ${cardData.nameZh} ${cardData.title}`,
+                    text: `${cardData.company}｜${cardData.title} ${cardData.nameZh} 的數位電子名片`,
+                    url: url
+                }).catch(() => {});
+            } else {
+                copyShareLink();
+            }
+        }
+
+        function copyShareLink() {
+            copyToClipboard(window.location.href, '已複製電子名片網址，可直接貼上分享！');
+        }
+
+        // 動態生成並下載 vCard 3.0 (.vcf)
+        function downloadVCard() {
+            const cleanPhone = (cardData.phone || '').replace(/[^0-9+]/g, '');
+            const noteParts = [
+                cardData.title ? `職稱：${cardData.title}` : '',
+                cardData.line ? `LINE ID：${cardData.line}` : '',
+                cardData.techTags ? `專業領域：${cardData.techTags}` : '',
+                cardData.taxId ? `統一編號：${cardData.taxId}` : ''
+            ].filter(Boolean).join(' | ');
+
+            const vcardLines = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                `N;CHARSET=UTF-8:${cardData.nameZh || ''};;;`,
+                `FN;CHARSET=UTF-8:${cardData.nameZh || ''} ${cardData.nameEn || ''}`.trim(),
+                `ORG;CHARSET=UTF-8:${cardData.company || ''}`,
+                `TITLE;CHARSET=UTF-8:${cardData.title || ''}`,
+                cleanPhone ? `TEL;TYPE=CELL,VOICE:${cleanPhone}` : '',
+                cardData.email ? `EMAIL;TYPE=PREF,INTERNET:${cardData.email}` : '',
+                cardData.address ? `ADR;CHARSET=UTF-8;TYPE=WORK:;;${cardData.address};;;;` : '',
+                noteParts ? `NOTE;CHARSET=UTF-8:${noteParts}` : '',
+                'END:VCARD'
+            ].filter(Boolean);
+
+            const vcfContent = vcardLines.join('\r\n');
+            const blob = new Blob(['\uFEFF' + vcfContent], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${cardData.company || '電子名片'}_${cardData.nameZh || '聯絡人'}.vcf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('已開始下載聯絡人檔案 (.vcf)，請開啟匯入通訊錄');
+        }
+
+        // ================= 彈窗 1：QR Code 掃碼彈窗 =================
+        function openQRModal() {
+            const modal = document.getElementById('qr-modal');
+            const container = document.getElementById('qrcode-modal');
+            if (!modal || !container) return;
+
+            container.innerHTML = '';
+            const href = window.location.href || '';
+            const isLocalOrPreview = href.startsWith('blob:') || href.startsWith('data:') || href.startsWith('file:') || href.length > 180;
+
+            // 精簡聯絡人 QR Code 內容，避免 UTF-8 中文字元位元組長度超過 qrcode.js 容量上限
+            const buildContactPayload = () => {
+                const parts = [
+                    'MECARD:',
+                    cardData.nameZh ? `N:${cardData.nameZh};` : '',
+                    cardData.company ? `ORG:${cardData.company};` : '',
+                    cardData.phone ? `TEL:${cardData.phone.replace(/[^0-9+]/g, '')};` : '',
+                    cardData.email ? `EMAIL:${cardData.email};` : '',
+                    cardData.line ? `NOTE:LINE ${cardData.line};` : '',
+                    ';'
+                ];
+                return parts.join('');
+            };
+
+            const qrPayload = isLocalOrPreview ? buildContactPayload() : href;
+
+            try {
+                new QRCode(container, {
+                    text: qrPayload,
+                    width: 200,
+                    height: 200,
+                    colorDark: '#061838',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.L
+                });
+            } catch (e) {
+                console.warn('QRCode 改用極簡聯絡資訊格式:', e);
+                container.innerHTML = '';
+                const fallbackPayload = `MECARD:N:${cardData.nameEn || 'Flash Chen'};TEL:${(cardData.phone || '').replace(/[^0-9+]/g, '')};EMAIL:${cardData.email || ''};;`;
+                try {
+                    new QRCode(container, {
+                        text: fallbackPayload,
+                        width: 200,
+                        height: 200,
+                        colorDark: '#061838',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.L
+                    });
+                } catch (err2) {
+                    console.error('QRCode 生成失敗:', err2);
+                }
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQRModal() {
+            const modal = document.getElementById('qr-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ================= 彈窗 2：服務範疇與企業資訊彈窗 =================
+        function openCompanyModal() {
+            const modal = document.getElementById('company-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCompanyModal() {
+            const modal = document.getElementById('company-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ================= 彈窗 3：快速障礙報修與遠端協助彈窗 =================
+        function openSupportModal() {
+            const modal = document.getElementById('support-modal');
+            if (!modal) return;
+            const callBtn = document.getElementById('support-call-btn');
+            if (callBtn && cardData.phone) {
+                callBtn.href = `tel:${cardData.phone.replace(/[^0-9+]/g, '')}`;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSupportModal() {
+            const modal = document.getElementById('support-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copySupportTicket() {
+            const client = document.getElementById('ticket-client')?.value.trim() || '未填寫';
+            const category = document.getElementById('ticket-category')?.value || '一般系統異常';
+            const remoteId = document.getElementById('ticket-remote-id')?.value.trim() || '尚未提供';
+            const desc = document.getElementById('ticket-desc')?.value.trim() || '請協助檢修';
+
+            const ticketText = [
+                `【${cardData.company || '億君國際'} - 系統障礙報修單】`,
+                `・報修單位 / 聯絡人：${client}`,
+                `・異常設備類型：${category}`,
+                `・TeamViewer 連線 ID：${remoteId}`,
+                `・異常現象簡述：${desc}`
+            ].join('\n');
+
+            copyToClipboard(ticketText, '已複製標準報修單內容，可直接貼至 LINE 傳送！');
+        }
+
+        // ================= 彈窗 3.5：LINE 線上技術諮詢互動彈窗 =================
+        function handleLineClick() {
+            const lineVal = cardData.line || '0937853750';
+            const cleanDigits = lineVal.replace(/[^0-9]/g, '');
+            const isPhone = /^09\d{8}$/.test(cleanDigits);
+
+            copyToClipboard(
+                lineVal,
+                `已複製 LINE ID${isPhone ? '（電話）' : ''}：${lineVal}，請於 LINE 搜尋加入好友`
+            );
+
+            const modal = document.getElementById('line-modal');
+            const qrBox = document.getElementById('line-qrcode-box');
+            const idBadge = document.getElementById('modal-line-id-badge');
+            const idText = document.getElementById('modal-line-id-text');
+            const phoneTip = document.getElementById('line-phone-search-tip');
+
+            if (idBadge) idBadge.textContent = isPhone ? 'LINE ID / 電話號碼搜尋' : 'LINE ID 搜尋';
+            if (idText) idText.textContent = lineVal;
+            if (phoneTip) {
+                if (isPhone) {
+                    phoneTip.classList.remove('hidden');
+                    phoneTip.innerHTML = `<i class="fa-solid fa-circle-info text-cyan-300 mr-1"></i><span>加好友指引：在 LINE 選擇「<strong>加入好友 &gt; 搜尋 &gt; 電話號碼</strong>」並輸入 <strong class="font-mono text-white">${lineVal}</strong> 即可加入。</span>`;
+                } else {
+                    phoneTip.classList.add('hidden');
+                }
+            }
+
+            if (qrBox) {
+                qrBox.innerHTML = '';
+                const lineUrl = `https://line.me/ti/p/~${encodeURIComponent(isPhone ? cleanDigits : lineVal)}`;
+                try {
+                    new QRCode(qrBox, {
+                        text: lineUrl,
+                        width: 170,
+                        height: 170,
+                        colorDark: '#064e3b',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.L
+                    });
+                } catch (e) {
+                    console.error('LINE QRCode 生成失敗:', e);
+                }
+            }
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeLineModal() {
+            const modal = document.getElementById('line-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyLineIdWithFeedback() {
+            const lineVal = cardData.line || '0937853750';
+            copyToClipboard(lineVal, `已複製 LINE ID：${lineVal}`);
+            const btnText = document.getElementById('btn-modal-copy-line-text');
+            if (btnText) {
+                btnText.textContent = '已複製！';
+                setTimeout(() => {
+                    btnText.textContent = '複製 LINE ID';
+                }, 2000);
+            }
+        }
+
+        function openExternalLineApp() {
+            const lineVal = cardData.line || '0937853750';
+            const cleanDigits = lineVal.replace(/[^0-9]/g, '');
+            const isPhone = /^09\d{8}$/.test(cleanDigits);
+            const targetId = isPhone ? cleanDigits : lineVal;
+            const url = `https://line.me/ti/p/~${encodeURIComponent(targetId)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyLineGreeting() {
+            const el = document.getElementById('line-greeting-template');
+            const text = el ? el.textContent.trim() : '您好！我透過電子名片聯繫，想諮詢企業網路架構／系統維護相關服務。';
+            copyToClipboard(text, '已複製快速諮詢開場白範本！');
+        }
+
+        // ================= 彈窗 4：即時自訂編輯抽屜控制 =================
+        function openEditDrawer() {
+            const drawer = document.getElementById('edit-drawer');
+            if (!drawer) return;
+            syncFormFromData();
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+        }
+
+        function closeEditDrawer() {
+            const drawer = document.getElementById('edit-drawer');
+            if (!drawer) return;
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+        }
+
+        function handleImageUpload(event, targetType) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                if (targetType === 'logo') {
+                    cardData.customLogo = dataUrl;
+                } else if (targetType === 'bg') {
+                    cardData.customBg = dataUrl;
+                }
+                saveData();
+                renderCard();
+                showToast(targetType === 'logo' ? '已更新自訂企業 Logo！' : '已更新主視覺背景圖！');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ================= 資料渲染、DOM 輔助與 LocalStorage 同步 =================
+        function setTxt(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        function formatPhoneDisplay(raw) {
+            const digits = (raw || '').replace(/[^0-9]/g, '');
+            if (digits.length === 10 && digits.startsWith('09')) {
+                return `${digits.slice(0, 4)}-${digits.slice(4, 7)}-${digits.slice(7)}`;
+            }
+            return raw || '';
+        }
+
+        function renderCard() {
+            // 標題與主視覺文字
+            document.title = `${cardData.company} | ${cardData.title} ${cardData.nameZh} ${cardData.nameEn}`.trim();
+            setTxt('display-company', cardData.company);
+            setTxt('display-role-name', `${cardData.title}｜${cardData.nameZh} ${cardData.nameEn}`.trim());
+            setTxt('display-slogan', cardData.slogan);
+
+            // 自訂 Logo 與自訂背景圖
+            const defaultLogoSvg = document.getElementById('default-logo-svg');
+            const customLogoImg = document.getElementById('custom-logo-img');
+            if (defaultLogoSvg && customLogoImg) {
+                if (cardData.customLogo) {
+                    customLogoImg.src = cardData.customLogo;
+                    customLogoImg.classList.remove('hidden');
+                    defaultLogoSvg.classList.add('hidden');
+                } else {
+                    customLogoImg.classList.add('hidden');
+                    defaultLogoSvg.classList.remove('hidden');
+                }
+            }
+
+            const customBgEl = document.getElementById('custom-hero-bg');
+            const customBgOverlay = document.getElementById('custom-hero-overlay');
+            if (customBgEl && customBgOverlay) {
+                if (cardData.customBg) {
+                    customBgEl.style.backgroundImage = `url('${cardData.customBg}')`;
+                    customBgEl.classList.remove('hidden');
+                    customBgOverlay.classList.remove('hidden');
+                } else {
+                    customBgEl.classList.add('hidden');
+                    customBgOverlay.classList.add('hidden');
+                }
+            }
+
+            // 核心技術標籤渲染
+            const tagsContainer = document.getElementById('display-tech-tags');
+            if (tagsContainer) {
+                const tags = (cardData.techTags || '').split(/[,，]/).map(t => t.trim()).filter(Boolean);
+                const tagStyles = [
+                    'bg-cyan-400/20 border-cyan-300/55 text-cyan-100 shadow-[0_0_12px_rgba(0,242,254,0.2)]',
+                    'bg-sky-400/20 border-sky-300/55 text-sky-100 shadow-[0_0_12px_rgba(56,189,248,0.2)]',
+                    'bg-purple-400/20 border-purple-300/55 text-purple-100 shadow-[0_0_12px_rgba(168,85,247,0.2)]',
+                    'bg-emerald-400/20 border-emerald-300/55 text-emerald-100 shadow-[0_0_12px_rgba(16,245,204,0.2)]'
+                ];
+                tagsContainer.innerHTML = tags.map((tag, idx) =>
+                    `<span class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold tracking-wide ${tagStyles[idx % tagStyles.length]}">${tag}</span>`
+                ).join('');
+            }
+
+            // 行動電話按鈕
+            const phoneWrap = document.getElementById('btn-wrap-phone');
+            const phoneLink = document.getElementById('link-phone');
+            if (phoneWrap) {
+                if (cardData.phone) {
+                    phoneWrap.classList.remove('hidden');
+                    if (phoneLink) phoneLink.href = `tel:${cardData.phone.replace(/[^0-9+]/g, '')}`;
+                    setTxt('display-phone-btn', `技術支援專線｜${formatPhoneDisplay(cardData.phone)}`);
+                } else {
+                    phoneWrap.classList.add('hidden');
+                }
+            }
+
+            // LINE 按鈕
+            const lineWrap = document.getElementById('btn-wrap-line');
+            if (lineWrap) {
+                if (cardData.line) {
+                    lineWrap.classList.remove('hidden');
+                    const isPhone = /^09\d{8}$/.test(cardData.line.replace(/[^0-9]/g, ''));
+                    setTxt('display-line-sub', `${isPhone ? 'ID / 電話' : 'LINE ID'}：${cardData.line}`);
+                } else {
+                    lineWrap.classList.add('hidden');
+                }
+            }
+
+            // Email 按鈕
+            const emailWrap = document.getElementById('btn-wrap-email');
+            const emailLink = document.getElementById('link-email');
+            if (emailWrap) {
+                if (cardData.email) {
+                    emailWrap.classList.remove('hidden');
+                    if (emailLink) emailLink.href = `mailto:${cardData.email}`;
+                    setTxt('display-email-label', `專案信箱｜${cardData.email}`);
+                } else {
+                    emailWrap.classList.add('hidden');
+                }
+            }
+
+            // 企業登記資訊卡片（統一編號與公司住址）
+            const infoCard = document.getElementById('company-info-card');
+            const taxRow = document.getElementById('card-row-taxid');
+            const addrRow = document.getElementById('card-row-address');
+            const mapLink = document.getElementById('display-card-map-link');
+
+            if (taxRow) {
+                if (cardData.taxId && cardData.taxId.trim()) {
+                    taxRow.classList.remove('hidden');
+                    setTxt('display-card-taxid', cardData.taxId.trim());
+                } else {
+                    taxRow.classList.add('hidden');
+                }
+            }
+
+            if (addrRow) {
+                if (cardData.address && cardData.address.trim()) {
+                    addrRow.classList.remove('hidden');
+                    const addr = cardData.address.trim();
+                    setTxt('display-card-address', addr);
+                    if (mapLink) mapLink.href = `https://maps.google.com/?q=${encodeURIComponent(addr)}`;
+                } else {
+                    addrRow.classList.add('hidden');
+                }
+            }
+
+            if (infoCard) {
+                const hasTax = Boolean(cardData.taxId && cardData.taxId.trim());
+                const hasAddr = Boolean(cardData.address && cardData.address.trim());
+                if (hasTax || hasAddr) {
+                    infoCard.classList.remove('hidden');
+                } else {
+                    infoCard.classList.add('hidden');
+                }
+            }
+
+            // 同步更新彈窗內顯示資訊
+            setTxt('modal-qr-name', `${cardData.nameZh} ${cardData.nameEn}`.trim());
+            setTxt('modal-qr-company', `${cardData.company} · ${cardData.title}`);
+            setTxt('modal-comp-name', cardData.company);
+            setTxt('modal-comp-taxid', cardData.taxId || '尚未設定');
+            setTxt('modal-comp-address', cardData.address || '尚未設定');
+            const modalMapLink = document.getElementById('modal-map-link');
+            if (modalMapLink && cardData.address) {
+                modalMapLink.href = `https://maps.google.com/?q=${encodeURIComponent(cardData.address)}`;
+            }
+        }
+
+        function syncFormFromData() {
+            const map = {
+                'input-company': cardData.company,
+                'input-name-zh': cardData.nameZh,
+                'input-name-en': cardData.nameEn,
+                'input-title': cardData.title,
+                'input-taxid': cardData.taxId,
+                'input-slogan': cardData.slogan,
+                'input-tech-tags': cardData.techTags,
+                'input-phone': cardData.phone,
+                'input-address': cardData.address,
+                'input-line': cardData.line,
+                'input-email': cardData.email
+            };
+            Object.entries(map).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el) el.value = val || '';
+            });
+        }
+
+        function updateFromForm() {
+            cardData.company = document.getElementById('input-company')?.value ?? '';
+            cardData.nameZh = document.getElementById('input-name-zh')?.value ?? '';
+            cardData.nameEn = document.getElementById('input-name-en')?.value ?? '';
+            cardData.title = document.getElementById('input-title')?.value ?? '';
+            cardData.taxId = document.getElementById('input-taxid')?.value ?? '';
+            cardData.slogan = document.getElementById('input-slogan')?.value ?? '';
+            cardData.techTags = document.getElementById('input-tech-tags')?.value ?? '';
+            cardData.phone = document.getElementById('input-phone')?.value ?? '';
+            cardData.address = document.getElementById('input-address')?.value ?? '';
+            cardData.line = document.getElementById('input-line')?.value ?? '';
+            cardData.email = document.getElementById('input-email')?.value ?? '';
+            saveData();
+            renderCard();
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cardData));
+            } catch (e) {
+                console.warn('無法儲存至 localStorage:', e);
+            }
+        }
+
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    cardData = Object.assign({}, DEFAULT_CARD_DATA, JSON.parse(saved));
+                }
+            } catch (e) {
+                console.warn('讀取 localStorage 失敗:', e);
+            }
+        }
+
+        function resetDefaultData() {
+            cardData = JSON.parse(JSON.stringify(DEFAULT_CARD_DATA));
+            saveData();
+            setHeroTheme(cardData.heroTheme);
+            updateBookmarkUI();
+            syncFormFromData();
+            renderCard();
+            showToast('已恢復為系統預設資料！');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+            loadData();
+            setHeroTheme(cardData.heroTheme);
+            updateBookmarkUI();
+            renderCard();
+        });
+    </script>
+</body>
+</html>
