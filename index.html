@@ -396,11 +396,11 @@
                     <line x1="2" y1="108" x2="11" y2="108" stroke="#a855f7" stroke-width="2.2"/>
                     <line x1="205" y1="108" x2="214" y2="108" stroke="#a855f7" stroke-width="2.2"/>
                 </svg>
-
-                <!-- 彩虹漸層旋轉外框環 -->
-                <div class="p-[3.5px] rounded-full logo-gradient-border shadow-xl">
+                <!-- 彩虹漸層旋轉外框環 (外環旋轉，內部純白徽章保持正向不旋轉) -->
+                <div class="relative w-[167px] h-[167px] sm:w-[183px] sm:h-[183px] flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full logo-gradient-border shadow-xl"></div>
                     <!-- 純白圓形徽章主體 -->
-                    <div class="logo-avatar-ring w-40 h-40 sm:w-44 sm:h-44 rounded-full flex items-center justify-center overflow-hidden p-3.5">
+                    <div class="logo-avatar-ring relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-full flex items-center justify-center overflow-hidden p-3.5">
                         <!-- 預設系統工程向量幾何 Logo (網路拓撲節點 + 資安六角晶片徽章) -->
                         <div id="default-logo-svg" class="flex flex-col items-center justify-center w-full h-full">
                             <svg viewBox="0 0 120 112" class="w-24 h-24 sm:w-28 sm:h-28">
@@ -588,8 +588,8 @@
         </footer>
     </div>
 
-    <!-- ================= 右下角懸浮「編輯名片」按鈕 ================= -->
-    <button onclick="openEditDrawer()" class="fixed bottom-5 right-5 z-40 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-4 py-3 rounded-full shadow-2xl shadow-cyan-950/90 border border-cyan-200/50 flex items-center gap-2 text-xs sm:text-sm transition-all active:scale-95">
+    <!-- ================= 右下角懸浮「編輯名片」按鈕 (預設隱藏，僅網址帶 ?edit=1 時顯示) ================= -->
+    <button id="btn-open-edit" onclick="openEditDrawer()" class="hidden fixed bottom-5 right-5 z-40 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold px-4 py-3 rounded-full shadow-2xl shadow-cyan-950/90 border border-cyan-200/50 items-center gap-2 text-xs sm:text-sm transition-all active:scale-95">
         <i class="fa-solid fa-sliders"></i>
         <span>編輯名片</span>
     </button>
@@ -1648,6 +1648,15 @@
         window.addEventListener('DOMContentLoaded', () => {
             const yearEl = document.getElementById('year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 檢查網址參數是否包含 ?edit=1，若有才顯示「編輯名片」管理員按鈕
+            const urlParams = new URLSearchParams(window.location.search);
+            const editBtn = document.getElementById('btn-open-edit');
+            if (editBtn && urlParams.get('edit') === '1') {
+                editBtn.classList.remove('hidden');
+                editBtn.classList.add('flex');
+            }
+
             loadData();
             setHeroTheme(cardData.heroTheme);
             updateBookmarkUI();
