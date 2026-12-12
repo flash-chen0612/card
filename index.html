@@ -520,7 +520,7 @@
                         LINE 線上技術諮詢
                     </p>
                     <p id="display-line-sub" class="text-[11px] font-mono text-emerald-300 mt-0.5 truncate">
-                        ID / 電話：0937853750
+                        LINE ID：0937853750
                     </p>
                 </div>
                 <span class="w-8 h-8 rounded-full bg-emerald-400/15 group-hover:bg-emerald-400/30 border border-emerald-400/30 flex items-center justify-center text-emerald-200 shrink-0 transition-colors">
@@ -546,14 +546,14 @@
             <!-- 企業登記資訊卡片：統一編號與公司住址 -->
             <div id="company-info-card" class="mt-1 bg-[#0a1d42]/65 backdrop-blur-md border border-cyan-400/25 rounded-2xl p-3.5 space-y-2.5 shadow-inner">
                 <!-- 統一編號列 (若有填寫則顯示，支援一鍵複製開立發票) -->
-                <div id="card-row-taxid" class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10 hidden">
+                <div id="card-row-taxid" class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-400/35 text-cyan-300 flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-file-invoice text-xs"></i>
                         </div>
                         <div class="min-w-0">
                             <span class="text-[10px] text-cyan-300/80 block leading-none">統一編號 (發票抬頭)</span>
-                            <span id="display-card-taxid" class="font-mono font-bold text-sm text-white tracking-wider mt-1 block"></span>
+                            <span id="display-card-taxid" class="font-mono font-bold text-sm text-white tracking-wider mt-1 block">22169142</span>
                         </div>
                     </div>
                     <button type="button" onclick="copyText('taxId')" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-cyan-200 hover:text-white text-[11px] font-medium transition-colors flex items-center gap-1 shrink-0 cursor-pointer">
@@ -570,10 +570,10 @@
                         </div>
                         <div class="min-w-0">
                             <span class="text-[10px] text-sky-300/80 block leading-none">公司住址 / 服務據點</span>
-                            <span id="display-card-address" class="text-xs sm:text-[13px] font-medium text-white mt-1 block leading-snug">新北市中和區</span>
+                            <span id="display-card-address" class="text-xs sm:text-[13px] font-medium text-white mt-1 block leading-snug">新北市中和區國光街112巷18弄8號2樓</span>
                         </div>
                     </div>
-                    <a id="display-card-map-link" href="https://maps.google.com/?q=新北市中和區" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 hover:text-white text-[11px] font-medium transition-colors flex items-center gap-1 shrink-0">
+                    <a id="display-card-map-link" href="https://maps.google.com/?q=新北市中和區國光街112巷18弄8號2樓" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 hover:text-white text-[11px] font-medium transition-colors flex items-center gap-1 shrink-0">
                         <i class="fa-solid fa-map-location-dot text-[10px]"></i>
                         <span>地圖</span>
                     </a>
@@ -649,15 +649,15 @@
                     <div class="bg-white/[0.04] rounded-2xl p-3 border border-white/10">
                         <p class="text-[11px] text-slate-400">統一編號</p>
                         <div class="flex items-center justify-between mt-0.5">
-                            <p id="modal-comp-taxid" class="font-mono font-semibold text-white text-xs">尚未設定</p>
+                            <p id="modal-comp-taxid" class="font-mono font-semibold text-white text-xs">22169142</p>
                             <button onclick="copyText('taxId')" class="text-[11px] text-sky-400 hover:text-sky-300">複製</button>
                         </div>
                     </div>
                     <div class="bg-white/[0.04] rounded-2xl p-3 border border-white/10">
                         <p class="text-[11px] text-slate-400">服務據點</p>
                         <div class="flex items-center justify-between mt-0.5 gap-1">
-                            <p id="modal-comp-address" class="font-medium text-white text-xs truncate">新北市中和區</p>
-                            <a id="modal-map-link" href="https://maps.google.com/?q=新北市中和區" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300 shrink-0">地圖</a>
+                            <p id="modal-comp-address" class="font-medium text-white text-xs truncate">新北市中和區國光街112巷18弄8號2樓</p>
+                            <a id="modal-map-link" href="https://maps.google.com/?q=新北市中和區國光街112巷18弄8號2樓" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300 shrink-0">地圖</a>
                         </div>
                     </div>
                 </div>
@@ -991,16 +991,16 @@
 
     <script>
         // ================= 系統工程師專業預設資料 =================
-        const STORAGE_KEY = 'poncard_yijun_syseng_v6';
+        const STORAGE_KEY = 'poncard_yijun_syseng_v7';
 
         const DEFAULT_CARD_DATA = {
             company: '億君國際企業有限公司',
             nameZh: '陳峻羱',
             nameEn: 'Flash Chen',
             title: '系統專案經理',
-            taxId: '',
+            taxId: '22169142',
             phone: '0937853750',
-            address: '新北市中和區',
+            address: '新北市中和區國光街112巷18弄8號2樓',
             line: '0937853750',
             email: 'flash.chen0612@gmail.com',
             slogan: '從企業網路架構規劃、資安防火牆部署、\n到伺服器／NAS 與監控維運，\n為您打造穩定高效的系統解決方案',
@@ -1012,48 +1012,14 @@
         };
 
         let cardData = JSON.parse(JSON.stringify(DEFAULT_CARD_DATA));
-
-        // 通用剪貼簿複製函式 (相容 iframe 沙盒環境，使用 document.execCommand('copy'))
-        function copyToClipboard(text, successMsg) {
-            if (!text) return;
-            try {
-                const textArea = document.createElement('textarea');
-                textArea.value = text;
-                textArea.style.position = 'fixed';
-                textArea.style.top = '0';
-                textArea.style.left = '0';
-                textArea.style.width = '2em';
-                textArea.style.height = '2em';
-                textArea.style.padding = '0';
-                textArea.style.border = 'none';
-                textArea.style.outline = 'none';
-                textArea.style.boxShadow = 'none';
-                textArea.style.background = 'transparent';
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-
-                const successful = document.execCommand('copy');
-                document.body.removeChild(textArea);
-
-                if (successful) {
-                    if (successMsg) showToast(successMsg);
-                } else {
-                    showToast('複製失敗，請手動選取複製');
-                }
-            } catch (err) {
-                console.error('複製失敗:', err);
-                showToast('複製失敗，請手動選取複製');
-            }
-        }
-
+// ... existing code ... -->
         // 複製指定欄位文字到剪貼簿 (相容 iframe 沙盒環境)
         function copyText(field) {
             let val = '';
             let label = '';
             if (field === 'phone') { val = cardData.phone; label = '電話號碼'; }
             else if (field === 'email') { val = cardData.email; label = '專案信箱'; }
-            else if (field === 'line') { val = cardData.line; label = 'LINE ID（電話）'; }
+            else if (field === 'line') { val = cardData.line; label = 'LINE ID'; }
             else if (field === 'taxId') { val = cardData.taxId; label = '統一編號'; }
 
             if (!val) {
@@ -1063,255 +1029,6 @@
             copyToClipboard(val, `已複製${label}：${val}`);
         }
 // ... existing code ... -->
-        // Email 點擊在沙盒預覽環境下的輔助回饋
-        function handleEmailClick(event) {
-            if (!cardData.email) {
-                event.preventDefault();
-                return;
-            }
-            // 若在受限 iframe 中無法喚起外部郵件軟體，同時複製信箱並提示
-            copyToClipboard(cardData.email, `已複製專案信箱：${cardData.email}（同步開啟郵件程式）`);
-        }
-
-        // 顯示頂部 Toast 訊息
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const msgEl = document.getElementById('toast-message');
-            if (!toast || !msgEl) return;
-            msgEl.textContent = msg;
-            toast.classList.remove('opacity-0', '-translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', '-translate-y-4');
-            }, 3200);
-        }
-
-        // 切換科技光影主題
-        function setHeroTheme(theme) {
-            cardData.heroTheme = theme || 'noc';
-            const shell = document.getElementById('poncard-container');
-            if (shell) {
-                shell.classList.remove('hero-bg-noc', 'hero-bg-secops', 'hero-bg-titanium');
-                shell.classList.add(`hero-bg-${cardData.heroTheme}`);
-            }
-
-            ['noc', 'secops', 'titanium'].forEach(t => {
-                const dot = document.getElementById(`quick-dot-${t}`);
-                if (dot) {
-                    if (t === cardData.heroTheme) {
-                        dot.classList.add('ring-2', 'ring-white', 'scale-110');
-                        dot.classList.remove('opacity-75');
-                    } else {
-                        dot.classList.remove('ring-2', 'ring-white', 'scale-110');
-                        dot.classList.add('opacity-75');
-                    }
-                }
-                const opt = document.getElementById(`theme-opt-${t}`);
-                if (opt) {
-                    if (t === cardData.heroTheme) {
-                        opt.className = 'py-2 px-1.5 rounded-xl text-[11px] font-semibold border border-cyan-400 bg-cyan-500/25 text-white';
-                    } else {
-                        opt.className = 'py-2 px-1.5 rounded-xl text-[11px] font-semibold border border-white/15 bg-white/5 text-slate-300';
-                    }
-                }
-            });
-            saveData();
-        }
-
-        // 收藏名片切換
-        function toggleBookmark() {
-            cardData.bookmarked = !cardData.bookmarked;
-            updateBookmarkUI();
-            saveData();
-            showToast(cardData.bookmarked ? '已將此電子名片加入收藏' : '已取消收藏此名片');
-        }
-
-        function updateBookmarkUI() {
-            const icon = document.getElementById('icon-bookmark');
-            const btn = document.getElementById('btn-bookmark');
-            if (!icon || !btn) return;
-            if (cardData.bookmarked) {
-                icon.className = 'fa-solid fa-star text-lg text-amber-400';
-                btn.classList.add('bg-amber-500/15');
-            } else {
-                icon.className = 'fa-regular fa-star text-lg';
-                btn.classList.remove('bg-amber-500/15');
-            }
-        }
-
-        // 分享名片連結
-        function shareCard() {
-            const url = window.location.href;
-            if (navigator.share) {
-                navigator.share({
-                    title: `${cardData.company} - ${cardData.nameZh} ${cardData.title}`,
-                    text: `${cardData.company}｜${cardData.title} ${cardData.nameZh} 的數位電子名片`,
-                    url: url
-                }).catch(() => {});
-            } else {
-                copyShareLink();
-            }
-        }
-
-        function copyShareLink() {
-            copyToClipboard(window.location.href, '已複製電子名片網址，可直接貼上分享！');
-        }
-
-        // 動態生成並下載 vCard 3.0 (.vcf)
-        function downloadVCard() {
-            const cleanPhone = (cardData.phone || '').replace(/[^0-9+]/g, '');
-            const noteParts = [
-                cardData.title ? `職稱：${cardData.title}` : '',
-                cardData.line ? `LINE ID：${cardData.line}` : '',
-                cardData.techTags ? `專業領域：${cardData.techTags}` : '',
-                cardData.taxId ? `統一編號：${cardData.taxId}` : ''
-            ].filter(Boolean).join(' | ');
-
-            const vcardLines = [
-                'BEGIN:VCARD',
-                'VERSION:3.0',
-                `N;CHARSET=UTF-8:${cardData.nameZh || ''};;;`,
-                `FN;CHARSET=UTF-8:${cardData.nameZh || ''} ${cardData.nameEn || ''}`.trim(),
-                `ORG;CHARSET=UTF-8:${cardData.company || ''}`,
-                `TITLE;CHARSET=UTF-8:${cardData.title || ''}`,
-                cleanPhone ? `TEL;TYPE=CELL,VOICE:${cleanPhone}` : '',
-                cardData.email ? `EMAIL;TYPE=PREF,INTERNET:${cardData.email}` : '',
-                cardData.address ? `ADR;CHARSET=UTF-8;TYPE=WORK:;;${cardData.address};;;;` : '',
-                noteParts ? `NOTE;CHARSET=UTF-8:${noteParts}` : '',
-                'END:VCARD'
-            ].filter(Boolean);
-
-            const vcfContent = vcardLines.join('\r\n');
-            const blob = new Blob(['\uFEFF' + vcfContent], { type: 'text/vcard;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${cardData.company || '電子名片'}_${cardData.nameZh || '聯絡人'}.vcf`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('已開始下載聯絡人檔案 (.vcf)，請開啟匯入通訊錄');
-        }
-
-        // ================= 彈窗 1：QR Code 掃碼彈窗 =================
-        function openQRModal() {
-            const modal = document.getElementById('qr-modal');
-            const container = document.getElementById('qrcode-modal');
-            if (!modal || !container) return;
-
-            container.innerHTML = '';
-            const href = window.location.href || '';
-            const isLocalOrPreview = href.startsWith('blob:') || href.startsWith('data:') || href.startsWith('file:') || href.length > 180;
-
-            // 精簡聯絡人 QR Code 內容，避免 UTF-8 中文字元位元組長度超過 qrcode.js 容量上限
-            const buildContactPayload = () => {
-                const parts = [
-                    'MECARD:',
-                    cardData.nameZh ? `N:${cardData.nameZh};` : '',
-                    cardData.company ? `ORG:${cardData.company};` : '',
-                    cardData.phone ? `TEL:${cardData.phone.replace(/[^0-9+]/g, '')};` : '',
-                    cardData.email ? `EMAIL:${cardData.email};` : '',
-                    cardData.line ? `NOTE:LINE ${cardData.line};` : '',
-                    ';'
-                ];
-                return parts.join('');
-            };
-
-            const qrPayload = isLocalOrPreview ? buildContactPayload() : href;
-
-            try {
-                new QRCode(container, {
-                    text: qrPayload,
-                    width: 200,
-                    height: 200,
-                    colorDark: '#061838',
-                    colorLight: '#ffffff',
-                    correctLevel: QRCode.CorrectLevel.L
-                });
-            } catch (e) {
-                console.warn('QRCode 改用極簡聯絡資訊格式:', e);
-                container.innerHTML = '';
-                const fallbackPayload = `MECARD:N:${cardData.nameEn || 'Flash Chen'};TEL:${(cardData.phone || '').replace(/[^0-9+]/g, '')};EMAIL:${cardData.email || ''};;`;
-                try {
-                    new QRCode(container, {
-                        text: fallbackPayload,
-                        width: 200,
-                        height: 200,
-                        colorDark: '#061838',
-                        colorLight: '#ffffff',
-                        correctLevel: QRCode.CorrectLevel.L
-                    });
-                } catch (err2) {
-                    console.error('QRCode 生成失敗:', err2);
-                }
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeQRModal() {
-            const modal = document.getElementById('qr-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // ================= 彈窗 2：服務範疇與企業資訊彈窗 =================
-        function openCompanyModal() {
-            const modal = document.getElementById('company-modal');
-            if (!modal) return;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeCompanyModal() {
-            const modal = document.getElementById('company-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // ================= 彈窗 3：快速障礙報修與遠端協助彈窗 =================
-        function openSupportModal() {
-            const modal = document.getElementById('support-modal');
-            if (!modal) return;
-            const callBtn = document.getElementById('support-call-btn');
-            if (callBtn && cardData.phone) {
-                callBtn.href = `tel:${cardData.phone.replace(/[^0-9+]/g, '')}`;
-            }
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeSupportModal() {
-            const modal = document.getElementById('support-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function copySupportTicket() {
-            const client = document.getElementById('ticket-client')?.value.trim() || '未填寫';
-            const category = document.getElementById('ticket-category')?.value || '一般系統異常';
-            const remoteId = document.getElementById('ticket-remote-id')?.value.trim() || '尚未提供';
-            const desc = document.getElementById('ticket-desc')?.value.trim() || '請協助檢修';
-
-            const ticketText = [
-                `【${cardData.company || '億君國際'} - 系統障礙報修單】`,
-                `・報修單位 / 聯絡人：${client}`,
-                `・異常設備類型：${category}`,
-                `・TeamViewer 連線 ID：${remoteId}`,
-                `・異常現象簡述：${desc}`
-            ].join('\n');
-
-            copyToClipboard(ticketText, '已複製標準報修單內容，可直接貼至 LINE 傳送！');
-        }
-
         // ================= 彈窗 3.5：LINE 線上技術諮詢互動彈窗 =================
         function handleLineClick() {
             const lineVal = cardData.line || '0937853750';
@@ -1320,7 +1037,7 @@
 
             copyToClipboard(
                 lineVal,
-                `已複製 LINE ID${isPhone ? '（電話）' : ''}：${lineVal}，請於 LINE 搜尋加入好友`
+                `已複製 LINE ID：${lineVal}，請於 LINE 搜尋加入好友`
             );
 
             const modal = document.getElementById('line-modal');
@@ -1329,7 +1046,7 @@
             const idText = document.getElementById('modal-line-id-text');
             const phoneTip = document.getElementById('line-phone-search-tip');
 
-            if (idBadge) idBadge.textContent = isPhone ? 'LINE ID / 電話號碼搜尋' : 'LINE ID 搜尋';
+            if (idBadge) idBadge.textContent = 'LINE ID 搜尋';
             if (idText) idText.textContent = lineVal;
             if (phoneTip) {
                 if (isPhone) {
@@ -1342,18 +1059,20 @@
 
             if (qrBox) {
                 qrBox.innerHTML = '';
-                const lineUrl = `https://line.me/ti/p/~${encodeURIComponent(isPhone ? cleanDigits : lineVal)}`;
+                const cleanLineId = lineVal.replace(/^@/, '');
+                const lineUrl = `https://line.me/ti/p/~${encodeURIComponent(cleanLineId)}`;
                 try {
                     new QRCode(qrBox, {
                         text: lineUrl,
-                        width: 170,
-                        height: 170,
-                        colorDark: '#064e3b',
-                        colorLight: '#ffffff',
+                        width: 176,
+                        height: 176,
+                        colorDark: "#061838",
+                        colorLight: "#ffffff",
                         correctLevel: QRCode.CorrectLevel.L
                     });
                 } catch (e) {
-                    console.error('LINE QRCode 生成失敗:', e);
+                    console.warn('LINE QRCode 生成失敗:', e);
+                    qrBox.innerHTML = `<div class="text-xs text-slate-700 font-mono p-2">LINE ID:<br><strong>${lineVal}</strong></div>`;
                 }
             }
 
@@ -1365,9 +1084,10 @@
 
         function closeLineModal() {
             const modal = document.getElementById('line-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
 
         function copyLineIdWithFeedback() {
@@ -1383,221 +1103,155 @@
         }
 
         function openExternalLineApp() {
-            const lineVal = cardData.line || '0937853750';
-            const cleanDigits = lineVal.replace(/[^0-9]/g, '');
-            const isPhone = /^09\d{8}$/.test(cleanDigits);
-            const targetId = isPhone ? cleanDigits : lineVal;
-            const url = `https://line.me/ti/p/~${encodeURIComponent(targetId)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
+            const lineVal = (cardData.line || '0937853750').replace(/^@/, '');
+            const lineUrl = `https://line.me/ti/p/~${encodeURIComponent(lineVal)}`;
+            window.open(lineUrl, '_blank', 'noopener,noreferrer');
         }
 
         function copyLineGreeting() {
-            const el = document.getElementById('line-greeting-template');
-            const text = el ? el.textContent.trim() : '您好！我透過電子名片聯繫，想諮詢企業網路架構／系統維護相關服務。';
-            copyToClipboard(text, '已複製快速諮詢開場白範本！');
+            const greetingEl = document.getElementById('line-greeting-template');
+            const text = greetingEl ? greetingEl.textContent.trim() : '您好！我透過電子名片聯繫，想諮詢企業網路架構／系統維護相關服務。';
+            copyToClipboard(text, '已複製諮詢開場白範本，請貼至 LINE 傳送');
         }
 
-        // ================= 彈窗 4：即時自訂編輯抽屜控制 =================
+        // ================= 彈窗 1：QR Code 掃碼分享 =================
+        function openQRModal() {
+            const modal = document.getElementById('qr-modal');
+            const qrContainer = document.getElementById('qrcode-modal');
+            if (!modal || !qrContainer) return;
+
+            qrContainer.innerHTML = '';
+            const currentUrl = window.location.href;
+            const isPublicHttp = /^https?:\/\//i.test(currentUrl) && !currentUrl.includes('localhost') && currentUrl.length <= 160;
+
+            const mecardStr = `MECARD:N:${cardData.nameZh};ORG:${cardData.company};TEL:${cardData.phone};EMAIL:${cardData.email};NOTE:LINE:${cardData.line};;`;
+            const fallbackStr = `MECARD:N:${cardData.nameEn};TEL:${cardData.phone};EMAIL:${cardData.email};;`;
+            const qrPayload = isPublicHttp ? currentUrl : (mecardStr.length <= 150 ? mecardStr : fallbackStr);
+
+            try {
+                new QRCode(qrContainer, {
+                    text: qrPayload,
+                    width: 208,
+                    height: 208,
+                    colorDark: "#061838",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.L
+                });
+            } catch (err) {
+                console.warn('QRCode 降級生成:', err);
+                qrContainer.innerHTML = '';
+                new QRCode(qrContainer, {
+                    text: fallbackStr,
+                    width: 208,
+                    height: 208,
+                    colorDark: "#061838",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.L
+                });
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQRModal() {
+            const modal = document.getElementById('qr-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // ================= 彈窗 2：公司資訊與維護範疇 =================
+        function openCompanyModal() {
+            const modal = document.getElementById('company-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeCompanyModal() {
+            const modal = document.getElementById('company-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // ================= 彈窗 3：快速障礙報修 / 遠端協助 =================
+        function openSupportModal() {
+            const modal = document.getElementById('support-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeSupportModal() {
+            const modal = document.getElementById('support-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function copySupportTicket() {
+            const client = (document.getElementById('ticket-client')?.value || '').trim() || '未填寫';
+            const category = document.getElementById('ticket-category')?.value || '企業網路 / Wi-Fi 斷線';
+            const remoteId = (document.getElementById('ticket-remote-id')?.value || '').trim() || '尚未提供';
+            const desc = (document.getElementById('ticket-desc')?.value || '').trim() || '請協助確認設備狀態';
+
+            const ticketText = [
+                `【IT 系統障礙報修單】`,
+                `• 報修單位：${client}`,
+                `• 異常類型：${category}`,
+                `• TeamViewer ID：${remoteId}`,
+                `• 現象簡述：${desc}`
+            ].join('\n');
+
+            copyToClipboard(ticketText, '已複製報修單內容，可直接貼至 LINE 傳送！');
+        }
+
+        // ================= 彈窗 4：即時編輯抽屜與資料管理 =================
         function openEditDrawer() {
             const drawer = document.getElementById('edit-drawer');
-            if (!drawer) return;
-            syncFormFromData();
-            drawer.classList.remove('hidden');
-            drawer.classList.add('flex');
+            if (drawer) {
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            }
         }
 
         function closeEditDrawer() {
             const drawer = document.getElementById('edit-drawer');
-            if (!drawer) return;
-            drawer.classList.add('hidden');
-            drawer.classList.remove('flex');
+            if (drawer) {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function setHeroTheme(themeName) {
+            cardData.heroTheme = themeName;
+            saveData();
+            renderCard();
         }
 
         function handleImageUpload(event, targetType) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
+
             const reader = new FileReader();
-            reader.onload = function (e) {
-                const dataUrl = e.target.result;
+            reader.onload = function(e) {
                 if (targetType === 'logo') {
-                    cardData.customLogo = dataUrl;
+                    cardData.customLogo = e.target.result;
                 } else if (targetType === 'bg') {
-                    cardData.customBg = dataUrl;
+                    cardData.customBg = e.target.result;
                 }
                 saveData();
                 renderCard();
-                showToast(targetType === 'logo' ? '已更新自訂企業 Logo！' : '已更新主視覺背景圖！');
+                showToast(targetType === 'logo' ? '已更新自訂圓形 Logo' : '已更新自訂主視覺背景');
             };
             reader.readAsDataURL(file);
-        }
-
-        // ================= 資料渲染、DOM 輔助與 LocalStorage 同步 =================
-        function setTxt(id, text) {
-            const el = document.getElementById(id);
-            if (el) el.textContent = text;
-        }
-
-        function formatPhoneDisplay(raw) {
-            const digits = (raw || '').replace(/[^0-9]/g, '');
-            if (digits.length === 10 && digits.startsWith('09')) {
-                return `${digits.slice(0, 4)}-${digits.slice(4, 7)}-${digits.slice(7)}`;
-            }
-            return raw || '';
-        }
-
-        function renderCard() {
-            // 標題與主視覺文字
-            document.title = `${cardData.company} | ${cardData.title} ${cardData.nameZh} ${cardData.nameEn}`.trim();
-            setTxt('display-company', cardData.company);
-            setTxt('display-role-name', `${cardData.title}｜${cardData.nameZh} ${cardData.nameEn}`.trim());
-            setTxt('display-slogan', cardData.slogan);
-
-            // 自訂 Logo 與自訂背景圖
-            const defaultLogoSvg = document.getElementById('default-logo-svg');
-            const customLogoImg = document.getElementById('custom-logo-img');
-            if (defaultLogoSvg && customLogoImg) {
-                if (cardData.customLogo) {
-                    customLogoImg.src = cardData.customLogo;
-                    customLogoImg.classList.remove('hidden');
-                    defaultLogoSvg.classList.add('hidden');
-                } else {
-                    customLogoImg.classList.add('hidden');
-                    defaultLogoSvg.classList.remove('hidden');
-                }
-            }
-
-            const customBgEl = document.getElementById('custom-hero-bg');
-            const customBgOverlay = document.getElementById('custom-hero-overlay');
-            if (customBgEl && customBgOverlay) {
-                if (cardData.customBg) {
-                    customBgEl.style.backgroundImage = `url('${cardData.customBg}')`;
-                    customBgEl.classList.remove('hidden');
-                    customBgOverlay.classList.remove('hidden');
-                } else {
-                    customBgEl.classList.add('hidden');
-                    customBgOverlay.classList.add('hidden');
-                }
-            }
-
-            // 核心技術標籤渲染
-            const tagsContainer = document.getElementById('display-tech-tags');
-            if (tagsContainer) {
-                const tags = (cardData.techTags || '').split(/[,，]/).map(t => t.trim()).filter(Boolean);
-                const tagStyles = [
-                    'bg-cyan-400/20 border-cyan-300/55 text-cyan-100 shadow-[0_0_12px_rgba(0,242,254,0.2)]',
-                    'bg-sky-400/20 border-sky-300/55 text-sky-100 shadow-[0_0_12px_rgba(56,189,248,0.2)]',
-                    'bg-purple-400/20 border-purple-300/55 text-purple-100 shadow-[0_0_12px_rgba(168,85,247,0.2)]',
-                    'bg-emerald-400/20 border-emerald-300/55 text-emerald-100 shadow-[0_0_12px_rgba(16,245,204,0.2)]'
-                ];
-                tagsContainer.innerHTML = tags.map((tag, idx) =>
-                    `<span class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold tracking-wide ${tagStyles[idx % tagStyles.length]}">${tag}</span>`
-                ).join('');
-            }
-
-            // 行動電話按鈕
-            const phoneWrap = document.getElementById('btn-wrap-phone');
-            const phoneLink = document.getElementById('link-phone');
-            if (phoneWrap) {
-                if (cardData.phone) {
-                    phoneWrap.classList.remove('hidden');
-                    if (phoneLink) phoneLink.href = `tel:${cardData.phone.replace(/[^0-9+]/g, '')}`;
-                    setTxt('display-phone-btn', `技術支援專線｜${formatPhoneDisplay(cardData.phone)}`);
-                } else {
-                    phoneWrap.classList.add('hidden');
-                }
-            }
-
-            // LINE 按鈕
-            const lineWrap = document.getElementById('btn-wrap-line');
-            if (lineWrap) {
-                if (cardData.line) {
-                    lineWrap.classList.remove('hidden');
-                    const isPhone = /^09\d{8}$/.test(cardData.line.replace(/[^0-9]/g, ''));
-                    setTxt('display-line-sub', `${isPhone ? 'ID / 電話' : 'LINE ID'}：${cardData.line}`);
-                } else {
-                    lineWrap.classList.add('hidden');
-                }
-            }
-
-            // Email 按鈕
-            const emailWrap = document.getElementById('btn-wrap-email');
-            const emailLink = document.getElementById('link-email');
-            if (emailWrap) {
-                if (cardData.email) {
-                    emailWrap.classList.remove('hidden');
-                    if (emailLink) emailLink.href = `mailto:${cardData.email}`;
-                    setTxt('display-email-label', `專案信箱｜${cardData.email}`);
-                } else {
-                    emailWrap.classList.add('hidden');
-                }
-            }
-
-            // 企業登記資訊卡片（統一編號與公司住址）
-            const infoCard = document.getElementById('company-info-card');
-            const taxRow = document.getElementById('card-row-taxid');
-            const addrRow = document.getElementById('card-row-address');
-            const mapLink = document.getElementById('display-card-map-link');
-
-            if (taxRow) {
-                if (cardData.taxId && cardData.taxId.trim()) {
-                    taxRow.classList.remove('hidden');
-                    setTxt('display-card-taxid', cardData.taxId.trim());
-                } else {
-                    taxRow.classList.add('hidden');
-                }
-            }
-
-            if (addrRow) {
-                if (cardData.address && cardData.address.trim()) {
-                    addrRow.classList.remove('hidden');
-                    const addr = cardData.address.trim();
-                    setTxt('display-card-address', addr);
-                    if (mapLink) mapLink.href = `https://maps.google.com/?q=${encodeURIComponent(addr)}`;
-                } else {
-                    addrRow.classList.add('hidden');
-                }
-            }
-
-            if (infoCard) {
-                const hasTax = Boolean(cardData.taxId && cardData.taxId.trim());
-                const hasAddr = Boolean(cardData.address && cardData.address.trim());
-                if (hasTax || hasAddr) {
-                    infoCard.classList.remove('hidden');
-                } else {
-                    infoCard.classList.add('hidden');
-                }
-            }
-
-            // 同步更新彈窗內顯示資訊
-            setTxt('modal-qr-name', `${cardData.nameZh} ${cardData.nameEn}`.trim());
-            setTxt('modal-qr-company', `${cardData.company} · ${cardData.title}`);
-            setTxt('modal-comp-name', cardData.company);
-            setTxt('modal-comp-taxid', cardData.taxId || '尚未設定');
-            setTxt('modal-comp-address', cardData.address || '尚未設定');
-            const modalMapLink = document.getElementById('modal-map-link');
-            if (modalMapLink && cardData.address) {
-                modalMapLink.href = `https://maps.google.com/?q=${encodeURIComponent(cardData.address)}`;
-            }
-        }
-
-        function syncFormFromData() {
-            const map = {
-                'input-company': cardData.company,
-                'input-name-zh': cardData.nameZh,
-                'input-name-en': cardData.nameEn,
-                'input-title': cardData.title,
-                'input-taxid': cardData.taxId,
-                'input-slogan': cardData.slogan,
-                'input-tech-tags': cardData.techTags,
-                'input-phone': cardData.phone,
-                'input-address': cardData.address,
-                'input-line': cardData.line,
-                'input-email': cardData.email
-            };
-            Object.entries(map).forEach(([id, val]) => {
-                const el = document.getElementById(id);
-                if (el) el.value = val || '';
-            });
         }
 
         function updateFromForm() {
@@ -1612,15 +1266,44 @@
             cardData.address = document.getElementById('input-address')?.value ?? '';
             cardData.line = document.getElementById('input-line')?.value ?? '';
             cardData.email = document.getElementById('input-email')?.value ?? '';
+
             saveData();
             renderCard();
+        }
+
+        function syncFormFromData() {
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.value = val || '';
+            };
+            setVal('input-company', cardData.company);
+            setVal('input-name-zh', cardData.nameZh);
+            setVal('input-name-en', cardData.nameEn);
+            setVal('input-title', cardData.title);
+            setVal('input-taxid', cardData.taxId);
+            setVal('input-slogan', cardData.slogan);
+            setVal('input-tech-tags', cardData.techTags);
+            setVal('input-phone', cardData.phone);
+            setVal('input-address', cardData.address);
+            setVal('input-line', cardData.line);
+            setVal('input-email', cardData.email);
+        }
+
+        function resetDefaultData() {
+            cardData = JSON.parse(JSON.stringify(DEFAULT_CARD_DATA));
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            syncFormFromData();
+            renderCard();
+            showToast('已重設為預設工程師名片資料');
         }
 
         function saveData() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(cardData));
             } catch (e) {
-                console.warn('無法儲存至 localStorage:', e);
+                console.warn('無法寫入 localStorage:', e);
             }
         }
 
@@ -1628,39 +1311,334 @@
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
-                    cardData = Object.assign({}, DEFAULT_CARD_DATA, JSON.parse(saved));
+                    const parsed = JSON.parse(saved);
+                    cardData = Object.assign({}, DEFAULT_CARD_DATA, parsed);
                 }
             } catch (e) {
                 console.warn('讀取 localStorage 失敗:', e);
             }
         }
 
-        function resetDefaultData() {
-            cardData = JSON.parse(JSON.stringify(DEFAULT_CARD_DATA));
+        // ================= 收藏、分享與動態生成 .vcf 通訊錄 =================
+        function toggleBookmark() {
+            cardData.bookmarked = !cardData.bookmarked;
             saveData();
-            setHeroTheme(cardData.heroTheme);
-            updateBookmarkUI();
-            syncFormFromData();
             renderCard();
-            showToast('已恢復為系統預設資料！');
+            showToast(cardData.bookmarked ? '已將此電子名片加入星號收藏' : '已取消收藏');
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            const yearEl = document.getElementById('year');
-            if (yearEl) yearEl.textContent = new Date().getFullYear();
+        function copyShareLink() {
+            const url = window.location.href;
+            copyToClipboard(url, '已複製電子名片網址，可貼至 LINE 分享');
+        }
 
-            // 檢查網址參數是否包含 ?edit=1，若有才顯示「編輯名片」管理員按鈕
+        function shareCard() {
+            const shareTitle = `${cardData.company}｜${cardData.title} ${cardData.nameZh}`;
+            const shareUrl = window.location.href;
+            if (navigator.share && /^https?:\/\//i.test(shareUrl)) {
+                navigator.share({
+                    title: shareTitle,
+                    text: `${cardData.nameZh} (${cardData.nameEn}) 的數位電子名片`,
+                    url: shareUrl
+                }).catch(() => {
+                    copyShareLink();
+                });
+            } else {
+                copyShareLink();
+            }
+        }
+
+        function handleEmailClick(event) {
+            if (cardData.email) {
+                copyToClipboard(cardData.email, `已複製專案信箱：${cardData.email}`);
+            }
+        }
+
+        function downloadVCard() {
+            const cleanPhone = (cardData.phone || '').replace(/[^0-9+]/g, '');
+            const vcardLines = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                `N;CHARSET=UTF-8:${cardData.nameZh};;;;`,
+                `FN;CHARSET=UTF-8:${cardData.nameZh} ${cardData.nameEn}`.trim(),
+                `ORG;CHARSET=UTF-8:${cardData.company}`,
+                `TITLE;CHARSET=UTF-8:${cardData.title}`,
+                cleanPhone ? `TEL;TYPE=CELL,VOICE:${cleanPhone}` : '',
+                cardData.email ? `EMAIL;TYPE=PREF,INTERNET:${cardData.email}` : '',
+                cardData.address ? `ADR;TYPE=WORK;CHARSET=UTF-8:;;${cardData.address};;;;` : '',
+                `NOTE;CHARSET=UTF-8:LINE ID: ${cardData.line || '無'} | 統編: ${cardData.taxId || '無'} | 專長: ${cardData.techTags || ''}`,
+                'END:VCARD'
+            ].filter(Boolean).join('\r\n');
+
+            try {
+                const blob = new Blob([vcardLines], { type: 'text/vcard;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${cardData.nameZh || 'contact'}_${cardData.nameEn ? cardData.nameEn.replace(/\s+/g, '_') : 'card'}.vcf`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('已產生聯絡人檔案 (.vcf)，請選擇匯入通訊錄');
+            } catch (err) {
+                console.error('產生 vCard 失敗:', err);
+                showToast('聯絡人檔案產生失敗，請改用長按複製電話');
+            }
+        }
+
+        // ================= 工具函式：安全設定文字、剪貼簿複製與 Toast =================
+        function setTxt(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        function formatPhoneDisplay(rawPhone) {
+            const digits = (rawPhone || '').replace(/\D/g, '');
+            if (/^09\d{8}$/.test(digits)) {
+                return `${digits.slice(0, 4)}-${digits.slice(4, 7)}-${digits.slice(7)}`;
+            }
+            return rawPhone;
+        }
+
+        function copyToClipboard(text, successMsg) {
+            if (!text) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || `已複製：${text}`);
+            } catch (err) {
+                console.warn('複製失敗:', err);
+                showToast('複製失敗，請手動選取複製');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2800);
+        }
+
+        // ================= 核心畫面渲染邏輯 (Render Card) =================
+        function renderCard() {
+            const shell = document.getElementById('poncard-container');
+            const theme = cardData.heroTheme || 'noc';
+            if (shell) {
+                shell.classList.remove('hero-bg-noc', 'hero-bg-secops', 'hero-bg-titanium');
+                shell.classList.add(`hero-bg-${theme}`);
+            }
+
+            // 同步快速色調切換圓點與編輯抽屜主題按鈕狀態
+            ['noc', 'secops', 'titanium'].forEach(t => {
+                const dot = document.getElementById(`quick-dot-${t}`);
+                if (dot) {
+                    if (t === theme) {
+                        dot.classList.add('ring-2', 'ring-white', 'scale-110');
+                        dot.classList.remove('opacity-75');
+                    } else {
+                        dot.classList.remove('ring-2', 'ring-white', 'scale-110');
+                        dot.classList.add('opacity-75');
+                    }
+                }
+                const opt = document.getElementById(`theme-opt-${t}`);
+                if (opt) {
+                    if (t === theme) {
+                        opt.className = 'py-2 px-1.5 rounded-xl text-[11px] font-semibold border border-cyan-400 bg-cyan-500/25 text-white';
+                    } else {
+                        opt.className = 'py-2 px-1.5 rounded-xl text-[11px] font-semibold border border-white/15 bg-white/5 text-slate-300';
+                    }
+                }
+            });
+
+            // 同步自訂 Logo 與背景
+            const defaultLogo = document.getElementById('default-logo-svg');
+            const customLogo = document.getElementById('custom-logo-img');
+            if (cardData.customLogo && customLogo && defaultLogo) {
+                customLogo.src = cardData.customLogo;
+                customLogo.classList.remove('hidden');
+                defaultLogo.classList.add('hidden');
+            } else if (customLogo && defaultLogo) {
+                customLogo.classList.add('hidden');
+                defaultLogo.classList.remove('hidden');
+            }
+
+            const customBgEl = document.getElementById('custom-hero-bg');
+            const customOverlayEl = document.getElementById('custom-hero-overlay');
+            if (cardData.customBg && customBgEl && customOverlayEl) {
+                customBgEl.style.backgroundImage = `url('${cardData.customBg}')`;
+                customBgEl.classList.remove('hidden');
+                customOverlayEl.classList.remove('hidden');
+            } else if (customBgEl && customOverlayEl) {
+                customBgEl.classList.add('hidden');
+                customOverlayEl.classList.add('hidden');
+            }
+
+            // 同步基本資訊
+            setTxt('display-company', cardData.company);
+            setTxt('display-role-name', `${cardData.title}｜${cardData.nameZh} ${cardData.nameEn}`.trim());
+            setTxt('display-slogan', cardData.slogan);
+
+            // 渲染核心技術標籤列
+            const tagsContainer = document.getElementById('display-tech-tags');
+            if (tagsContainer) {
+                const tagList = (cardData.techTags || '')
+                    .split(/[,，、]/)
+                    .map(s => s.trim())
+                    .filter(Boolean);
+
+                const tagStyles = [
+                    'bg-cyan-400/20 border-cyan-300/55 text-cyan-100 shadow-[0_0_12px_rgba(0,242,254,0.2)]',
+                    'bg-sky-400/20 border-sky-300/55 text-sky-100 shadow-[0_0_12px_rgba(56,189,248,0.2)]',
+                    'bg-purple-400/20 border-purple-300/55 text-purple-100 shadow-[0_0_12px_rgba(168,85,247,0.2)]',
+                    'bg-emerald-400/20 border-emerald-300/55 text-emerald-100 shadow-[0_0_12px_rgba(16,245,204,0.2)]'
+                ];
+
+                tagsContainer.innerHTML = tagList.map((tag, idx) => {
+                    const cls = tagStyles[idx % tagStyles.length];
+                    return `<span class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold tracking-wide ${cls}">${tag}</span>`;
+                }).join('');
+            }
+
+            // 電話按鈕
+            const phoneWrap = document.getElementById('btn-wrap-phone');
+            const linkPhone = document.getElementById('link-phone');
+            const supportCallBtn = document.getElementById('support-call-btn');
+            if (phoneWrap) {
+                if (cardData.phone) {
+                    phoneWrap.classList.remove('hidden');
+                    const formatted = formatPhoneDisplay(cardData.phone);
+                    setTxt('display-phone-btn', `技術支援專線｜${formatted}`);
+                    const telHref = `tel:${cardData.phone.replace(/[^0-9+]/g, '')}`;
+                    if (linkPhone) linkPhone.href = telHref;
+                    if (supportCallBtn) supportCallBtn.href = telHref;
+                } else {
+                    phoneWrap.classList.add('hidden');
+                }
+            }
+
+            // LINE 按鈕
+            const lineWrap = document.getElementById('btn-wrap-line');
+            if (lineWrap) {
+                if (cardData.line) {
+                    lineWrap.classList.remove('hidden');
+                    setTxt('display-line-sub', `LINE ID：${cardData.line}`);
+                } else {
+                    lineWrap.classList.add('hidden');
+                }
+            }
+
+            // Email 按鈕
+            const emailWrap = document.getElementById('btn-wrap-email');
+            const linkEmail = document.getElementById('link-email');
+            if (emailWrap) {
+                if (cardData.email) {
+                    emailWrap.classList.remove('hidden');
+                    setTxt('display-email-label', `專案信箱｜${cardData.email}`);
+                    if (linkEmail) linkEmail.href = `mailto:${cardData.email}`;
+                } else {
+                    emailWrap.classList.add('hidden');
+                }
+            }
+
+            // 企業登記資訊卡片（統一編號與公司住址）
+            const infoCard = document.getElementById('company-info-card');
+            const taxRow = document.getElementById('card-row-taxid');
+            const addrRow = document.getElementById('card-row-address');
+            const mapLink = document.getElementById('display-card-map-link');
+            const modalMapLink = document.getElementById('modal-map-link');
+
+            if (taxRow) {
+                if (cardData.taxId) {
+                    taxRow.classList.remove('hidden');
+                    setTxt('display-card-taxid', cardData.taxId);
+                    setTxt('modal-comp-taxid', cardData.taxId);
+                } else {
+                    taxRow.classList.add('hidden');
+                    setTxt('modal-comp-taxid', '未提供');
+                }
+            }
+
+            if (addrRow) {
+                if (cardData.address) {
+                    addrRow.classList.remove('hidden');
+                    setTxt('display-card-address', cardData.address);
+                    setTxt('modal-comp-address', cardData.address);
+                    const gmapUrl = `https://maps.google.com/?q=${encodeURIComponent(cardData.address)}`;
+                    if (mapLink) mapLink.href = gmapUrl;
+                    if (modalMapLink) modalMapLink.href = gmapUrl;
+                } else {
+                    addrRow.classList.add('hidden');
+                }
+            }
+
+            if (infoCard) {
+                if (!cardData.taxId && !cardData.address) {
+                    infoCard.classList.add('hidden');
+                } else {
+                    infoCard.classList.remove('hidden');
+                    if (taxRow) {
+                        if (!cardData.address) {
+                            taxRow.classList.remove('pb-2.5', 'border-b', 'border-white/10');
+                        } else {
+                            taxRow.classList.add('pb-2.5', 'border-b', 'border-white/10');
+                        }
+                    }
+                }
+            }
+
+            // 同步彈窗內的姓名與公司資訊
+            setTxt('modal-qr-name', `${cardData.nameZh} ${cardData.nameEn}`.trim());
+            setTxt('modal-qr-company', `${cardData.company} · ${cardData.title}`);
+            setTxt('modal-comp-name', cardData.company);
+
+            // 同步收藏星號狀態
+            const iconBookmark = document.getElementById('icon-bookmark');
+            const btnBookmark = document.getElementById('btn-bookmark');
+            if (iconBookmark && btnBookmark) {
+                if (cardData.bookmarked) {
+                    iconBookmark.classList.remove('fa-regular');
+                    iconBookmark.classList.add('fa-solid', 'text-amber-300');
+                } else {
+                    iconBookmark.classList.remove('fa-solid', 'text-amber-300');
+                    iconBookmark.classList.add('fa-regular');
+                }
+            }
+        }
+
+        // ================= 頁面載入初始化 =================
+        window.addEventListener('DOMContentLoaded', () => {
+            setTxt('year', new Date().getFullYear());
+            loadData();
+            syncFormFromData();
+            renderCard();
+
+            // 僅當網址帶有 ?edit=1 時顯示右下角「編輯名片」懸浮按鈕
             const urlParams = new URLSearchParams(window.location.search);
             const editBtn = document.getElementById('btn-open-edit');
             if (editBtn && urlParams.get('edit') === '1') {
                 editBtn.classList.remove('hidden');
                 editBtn.classList.add('flex');
             }
-
-            loadData();
-            setHeroTheme(cardData.heroTheme);
-            updateBookmarkUI();
-            renderCard();
         });
     </script>
 </body>
